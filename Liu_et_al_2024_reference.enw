@@ -1,0 +1,14 @@
+%0 Journal Article
+%A Liu, Z.
+%A Wang, P.
+%A Zhao, Y.
+%A Xie, Y.
+%A Zhang, D.
+%T Nonlinear dynamic prediction and design optimization of bladed-disk based on hybrid deep neural network
+%J International Journal of Non-Linear Mechanics
+%V 162
+%N 104721
+%P 104721
+%D 2024
+%K bladed disk; nonlinear dynamics; hybrid deep neural network; friction contact; design optimization
+%X Referenced in this manuscript (AESCTE-D-26-04770) as the closest prior work modeling a nonlinear bladed-disk response with a neural network. Distinguished from the present R-PINN in Table 1 / Section 1: this paper's nonlinearity is dry-friction contact at blade-root or shroud joints, not geometric (membrane-stiffening) nonlinearity, and the network is used for multi-objective design optimization rather than a residual-anchored surrogate with quantified blind-spot generalization.
