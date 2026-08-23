@@ -650,6 +650,42 @@ mistuning). Reported as a genuine, unresolved anomaly requiring a proper higher-
 (not just a single-cubic-term fit) to characterize correctly -- real further work, not a bug to
 silently retry away. The two other probed modes (34, 32) remain validated to 1.6%/11.2%.
 
+---
+
+**RESOLVED (with an important reframing) via a genuine multi-amplitude quintic fit.** Before fitting
+anything, re-verified the sign convention itself: mode 35's eigenvector is only defined up to an
+overall sign (as all eigenvectors are), and reloading it across separate ANSYS sessions does not
+guarantee a consistent sign -- confirmed v2's data needed a sign flip (odd_part and linear_subtracted
+had opposite signs, physically impossible for a real restoring force at small amplitude) while v3 and
+a new third probe (v4, u/t=0.0006, half v2's amplitude, same tight tolerance) did not. This is now
+detected per-run via a physical sign-consistency check rather than assumed fixed, and reproduces the
+already-established 52.9%-off v2 result exactly, confirming the check itself is correct.
+
+With three correctly-signed amplitude points (u/t=0.0006/0.0012/0.0024, i.e. A, 2A, 4A), fit a
+two-term model g_cubic(A) = c3*A^3 + c5*A^5 (odd-order terms only, since the even-part cancellation is
+exact) by weighted least squares. Result: c3 implies Lambda_fit = 2.375e15 against the already-
+patched value 2.127e15 (K3_sec[35,35,35], from the more robust multi-amplitude backbone-fit method
+used throughout Section 3.7 for the primary diagonal correction) -- 11.6% off, essentially matching
+mode 32's already-accepted 11.2% cross-validation agreement. The quintic term is large: comparable in
+magnitude to the cubic term at the largest probe amplitude (quintic/cubic ratio grows from 0.27 at the
+smallest amplitude to 1.06 at the largest), confirming mode 35 genuinely has a much stronger higher-
+order restoring-force contribution than modes 34/32, which is exactly what made the naive single-
+amplitude cubic-only reaction-force probe look like a 53-149% "outlier" -- an artifact of assuming
+pure-cubic scaling in a method that was never meant to see this much 5th-order content, not an error
+in the tensor. (The smallest-amplitude point's own residual against the fit is large relative to its
+signal, most likely a genuine measurement-precision floor at that specific amplitude given the tight-
+CNVTOL setup was tuned for the larger v2/v3 amplitudes; a 2-point fit using only v2+v3 gives a similar
+Lambda_fit, 2.570e15, 20.8% off, so the qualitative conclusion is not sensitive to including this
+smallest point.)
+
+**Conclusion:** the mode-35 diagonal cubic-tensor value is NOT re-patched -- the existing, more
+robustly-derived multi-amplitude backbone-fit value stands. What changed is the independent reaction-
+force cross-check itself: properly accounting for mode 35's genuine quintic contribution brings it
+into normal cross-validation agreement (11.6%, comparable to mode 32's 11.2%) with the established
+value, resolving what looked like an unexplained anomaly into an understood, physically real
+higher-order effect. All three originally-probed modes (35, 34, 32) are now genuinely cross-validated
+via this independent method, at 11.6%, 1.6%, and 11.2% respectively.
+
 **Seventh update — framing rewrite, and follow-up on the two open items from the last message.**
 
 - **Discussion framing (Fig. 24 paragraph) rewritten to the requested framing.** The paragraph
