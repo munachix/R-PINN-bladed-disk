@@ -1,0 +1,18 @@
+[16:05:12] ======================================================================
+[16:05:12] EXTRACT MISTUNED K_full/M_full FOR PATTERN 103 (all 36 blades)
+[16:05:12] ======================================================================
+[16:05:12] original K_full/M_full: (75807, 75807)
+[16:05:13] loaded 36 blade node lists
+[16:05:14] pattern 103 delta stats: min=-0.0084 max=0.0398 n_nonzero=36
+[16:05:49] MAPDL 25.2 launched.
+[16:06:39] --- baseline (no perturbation) extraction, verifying vs K_full.npz ---
+[16:06:57] baseline extracted in 17.5s, shape=(75807, 75807)
+[16:06:57] VERIFY: ||K_fresh - K_original||_F / ||K_original||_F = 0.000e+00  (should be ~0 if DOF ordering matches)
+[16:06:57] --- baseline VERIFIED. Applying pattern-103 mistuning (all 36 blades) ---
+[16:06:58] VERIFY: 13407 elements reassigned across 36 blades (372.4 elem/blade avg)
+[16:06:58] --- mistuned extraction ---
+[16:07:23] mistuned extracted in 24.6s, shape=(75807, 75807)
+[16:07:23] same-session sanity: 59646 / 75807 diagonal DOFs changed by mistuning
+[16:07:28] saved K_full_mistuned_pattern103.npz, M_full_mistuned_pattern103.npz
+[16:07:30] MAPDL closed.
+[16:07:30] DONE

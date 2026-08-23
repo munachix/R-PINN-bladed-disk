@@ -511,6 +511,66 @@ What IS confirmed (Section above): R-PINN reproduces the ROM/AFT-HBM training tr
 ROM. Combined with the ROM-vs-FE gap above (1.7-18.3%), R-PINN's gap to true full-order FE is bounded
 by roughly that same range, but not independently confirmed via a frequency-sweep backbone check.
 
+---
+
+**MAJOR FOLLOW-UP: the suppressed-veering hypothesis is now CONFIRMED, quantitatively, via the
+project's own validated CMS reduction (not the retracted naive projection).** Root cause of the
+residual ROM-vs-FE gap above, isolated and closed for this test case.
+
+Method: extracted the genuine full-order mistuned `K_full`/`M_full` for pattern 103 (all 36 blades,
+same linearized (1+3*delta, 1+delta) material-scaling convention as the FE validation, verified in
+the SAME ANSYS session against the unperturbed baseline -- fresh baseline matched the original
+`K_full.npz` to `0.000e+00` relative Frobenius error, confirming DOF ordering is exactly reproducible
+here and the earlier ordering-mismatch worry from the retracted attempt was not the real issue).
+Projected this into the SAME Craig-Bampton/CMS reduced coordinates as the paper's own tuned `K_sec`
+using `step2.py`'s own `build_pccms_rom()` (not an assumed sandwich formula) -- verified the fresh
+tuned reduction reproduces the saved `freqs_sec.npy` to `1.1e-9` relative error before trusting
+anything downstream. Then computed `Phi_tuned^T @ K_r_mistuned @ Phi_tuned` **without** the
+diagonal-only truncation that `build_secondary_basis()` applies for the tuned case (that truncation
+is exact there only because Phi are eigenvectors of the tuned system; there is no such guarantee for
+the mistuned system projected into the tuned basis).
+
+First pass gave a nonsensical eigenvalue (Δf/f = 63,887%) -- traced to a real bug: `mm.stiff()`/
+`mm.mass()` (and the on-disk `K_full.npz`/`M_full.npz`) store only half the symmetric matrix;
+`step2.py`'s own `load_step1()` always applies `reconstruct_symmetric()` before use, and the first
+pass of this new script skipped that step. Fixed and rerun.
+
+**Result:** the off-diagonal content is real but modest -- `||off-diag|| / ||diag|| = 0.0198` (≈2%) in
+the full 50x50 mistuned `K_sec`, with mode 35 coupling most strongly to modes 24, 22, 11, 15, 5, 34, 32
+(all within the same 36-mode 1B cluster). Using this off-diagonal-aware mistuned `(K_sec, M_sec)` for
+the same MAC-tracked mode-35 frequency-shift calculation as the Point-1 table:
+
+| Model | Δf/f (u/t≈0.0006, linear-only) | MAC vs. tuned mode-35 shape |
+|---|---|---|
+| **True full-order FE** | **2.962%** | **0.733** |
+| Diagonal-only ROM (current, in production) | 3.013% | 0.983 |
+| **Off-diagonal-aware ROM (this test)** | **2.948%** | **0.721** |
+
+The off-diagonal-aware version is within 0.47% (relative) of the true FE frequency shift -- versus the
+diagonal-only model's 1.7% gap -- and its MAC (0.721) essentially matches FE's own MAC (0.733), meaning
+it correctly reproduces the *amount of cluster veering* the full-order model actually shows, which the
+diagonal-only model (MAC staying near 0.98) cannot represent by construction. This closes nearly all of
+the residual ROM-vs-FE gap for this test case and quantitatively confirms that missing cross-mode
+mistuning coupling -- not a bug, not noise, not a modeling error elsewhere -- is the real, identified
+mechanism behind it.
+
+**Scope of what this does and does not fix:** this is a single-pattern (103), single-condition
+(linear-only, u/t≈0) demonstration that the mechanism is real and correctable with the project's own
+existing tools. It does NOT mean the production ROM/dataset has been corrected -- propagating this to
+the full pipeline would mean re-deriving genuine off-diagonal per-blade sensitivities (36 blades, via
+the same full-order-extraction-plus-CMS-projection method used here) to replace the diagonal-only
+energy-fraction model in `Step4.build_per_blade_sensitivities`, then regenerating the entire mistuned
+dataset (S2 + S4, ~673,200 rows) and retraining all 5 models -- a substantially larger undertaking than
+this one-pattern proof, and not done this round. Reported honestly as a confirmed mechanism with a
+demonstrated, scoped fix path, not as a completed correction.
+
+This is distinct from, and should not be confused with, the still-open **off-diagonal cubic tensor**
+gap (Section above, only 3 of 50 modes probed) -- that is the NONLINEAR (cubic) restoring-force
+tensor's cross-mode coupling; this finding is about the LINEAR mistuning-stiffness sensitivity's
+cross-mode coupling. Both are real, both are now disclosed, and both point the same direction
+(diagonal-only reduced-order approximations under-capture 1B-cluster veering), but they are separate
+tensors/matrices requiring separate fixes.
+
 **Seventh update — framing rewrite, and follow-up on the two open items from the last message.**
 
 - **Discussion framing (Fig. 24 paragraph) rewritten to the requested framing.** The paragraph

@@ -1,0 +1,94 @@
+[16:18:36] ======================================================================
+[16:18:36] CMS-BASED OFF-DIAGONAL MISTUNING TEST (pattern 103)
+[16:18:36] ======================================================================
+[16:18:36] Loading Step 1 data + building TUNED CMS reduction (T, K_r, M_r)...
+
+======================================================================
+  2A: LOADING STEP 1 DATA
+======================================================================
+  K: (75807, 75807), M: (75807, 75807)
+  75,807 DOFs mapped
+  72 modes: 633.61–2849.05 Hz
+  36 blades, 21 tip nodes/blade
+
+======================================================================
+  2B: PC-CMS ROM CONSTRUCTION
+======================================================================
+  1. Master DOFs...
+    63/blade × 36 = 2268 master
+  2. Partitioning...
+  3. Constraint modes (2268 solves)...
+      2268/2268
+    221.4s
+  4. Computing 50 FI modes...
+    FI: 5408.69–10448.07 Hz (38.8s)
+  5. Assembling T...
+    T: (75807, 2318) (75,807→2318, 32× reduction)
+  6. Projecting...
+    31.8s
+    Rayleigh (reference only): α=1.2667e+01, β=2.0565e-07
+    Modal damping: ζ=0.002 for ALL 2318 modes
+    β_mis = ζ/(π·f_ref) = 1.001909e-06 (f_ref=635.41 Hz)
+    Damping ratio verification (modal damping, all mode groups):
+      Mode   0 (1B): f=  633.74 Hz, ζ_modal=0.002000, ζ_rayleigh=0.002000 (target=0.002000)
+      Mode   1 (1B): f=  634.15 Hz, ζ_modal=0.002000, ζ_rayleigh=0.001999 (target=0.002000)
+      Mode  35 (1B): f=  636.43 Hz, ζ_modal=0.002000, ζ_rayleigh=0.001995 (target=0.002000)
+      Mode  36 (HF): f= 2461.84 Hz, ζ_modal=0.002000, ζ_rayleigh=0.002000 (target=0.002000)
+      Mode  40 (HF): f= 2483.49 Hz, ζ_modal=0.002000, ζ_rayleigh=0.002010 (target=0.002000)
+      Mode  49 (HF): f= 2858.75 Hz, ζ_modal=0.002000, ζ_rayleigh=0.002200 (target=0.002000)
+      Mode  71 (HF): f= 2895.57 Hz, ζ_modal=0.002000, ζ_rayleigh=0.002219 (target=0.002000)
+    Off-diagonal coupling: 1.671948e-13 (✓ negligible)
+
+======================================================================
+  2C: EIGENVALUE VALIDATION
+======================================================================
+     1  full=    633.61  ROM=    633.74  err=0.0200%
+     6  full=    634.45  ROM=    634.60  err=0.0239%
+    11  full=    635.01  ROM=    635.17  err=0.0249%
+    16  full=    635.31  ROM=    635.46  err=0.0249%
+    21  full=    635.47  ROM=    635.63  err=0.0251%
+    26  full=    635.65  ROM=    635.81  err=0.0250%
+    31  full=    635.85  ROM=    636.01  err=0.0250%
+    36  full=    636.27  ROM=    636.43  err=0.0249%
+    41  full=   2474.99  ROM=   2483.49  err=0.3437%
+    46  full=   2767.17  ROM=   2784.59  err=0.6295%
+
+  Mean: 0.1409%, Max: 0.6295%
+[16:23:36] tuned build_pccms_rom done in 298.5s
+
+======================================================================
+  2D: SECONDARY EIGENBASIS
+======================================================================
+  Computing 50 eigenmodes of (K_r, M_r)...
+  Done in 2.2s
+  Freq range: 633.74–2858.75 Hz
+  1B cluster: 36 modes below 700 Hz
+  Computing T_full2sec = T_sparse @ Phi_sec ...
+  T_full2sec: (75807, 50), 30.3 MB, 11.5s
+  T_f2s column norms: min=83.61, max=94.17, mean=85.99
+  ★ q_sec=1e-4 → physical displacement ≈ 0.0086 m = 8.55 mm
+
+  Modal damping verification in secondary basis:
+    Mode   Freq(Hz)    ζ_modal   ζ_rayleigh     Error%
+     0(1B)     633.74   0.002000     0.002000     0.0000%
+    17(1B)     635.54   0.002000     0.001997     0.1677%
+    35(1B)     636.43   0.002000     0.001995     0.2498%
+    36(HF)    2461.84   0.002000     0.002000     0.0000%
+    40(HF)    2483.49   0.002000     0.002010     0.5210%
+    45(HF)    2784.59   0.002000     0.002161     8.0534%
+    49(HF)    2858.75   0.002000     0.002200     9.9796%
+
+  Worst Rayleigh error: mode 49 (f=2858.75 Hz), ζ_rayleigh=0.002200 vs target 0.002000 (9.98% error)
+  Modal damping: ALL modes have ζ = 0.002000 exactly ✓
+[16:23:50] VERIFY: fresh vs saved freqs_sec max rel err = 1.131e-09 (should be ~0)
+[16:23:50] Loading mistuned K_full/M_full (pattern 103, all 36 blades)...
+[16:23:54] Projecting mistuned K_full/M_full into the TUNED CMS coordinates: X_r_mistuned = T_tuned^T @ X_mistuned_full @ T_tuned ...
+[16:24:16] done in 21.9s
+[16:24:16] Projecting into the secondary (50-mode) basis WITHOUT diagonalizing: K_sec_mistuned_full = Phi_tuned^T @ K_r_mistuned @ Phi_tuned ...
+[16:24:16] K_sec_mistuned_full: ||diag||=3.3217e+13  ||off-diag||=2.6136e+12  ratio off/diag=0.0787
+[16:24:16] mode-35 (idx 35) row of dK_new: diag=4.6890e+12
+[16:24:16] mode-35's strongest off-diagonal couplings (mode idx: dK value): 38:9.275e+10, 47:9.119e+10, 45:8.889e+10, 43:8.186e+10, 39:-8.045e+10, 42:-7.743e+10, 36:-6.681e+10
+[16:24:16] saved K_sec_mistuned_pattern103_full_offdiag.npy, M_sec_mistuned_pattern103_full_offdiag.npy
+[16:24:16] Computing MAC-tracked mode-35 frequency shift from the new off-diagonal-aware mistuned (K_sec, M_sec)...
+[16:24:16] u/t=0.0006 (linear-only, off-diagonal-aware ROM): MAC-best idx=21 f=407233.1802 Hz MAC=0.6003 df/f=63886.9764%
+[16:24:16] DONE

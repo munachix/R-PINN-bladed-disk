@@ -1,0 +1,17 @@
+[16:26:53] ======================================================================
+[16:26:53] CMS-BASED OFF-DIAGONAL MISTUNING TEST (pattern 103)
+[16:26:53] ======================================================================
+[16:26:53] Loading Step 1 data + building TUNED CMS reduction (T, K_r, M_r)...
+[16:32:09] tuned build_pccms_rom done in 311.4s
+[16:32:24] VERIFY: fresh vs saved freqs_sec max rel err = 1.131e-09 (should be ~0)
+[16:32:24] Loading mistuned K_full/M_full (pattern 103, all 36 blades)...
+[16:32:26] Projecting mistuned K_full/M_full into the TUNED CMS coordinates: X_r_mistuned = T_tuned^T @ X_mistuned_full @ T_tuned ...
+[16:32:55] done in 28.4s
+[16:32:55] Projecting into the secondary (50-mode) basis WITHOUT diagonalizing: K_sec_mistuned_full = Phi_tuned^T @ K_r_mistuned @ Phi_tuned ...
+[16:32:55] K_sec_mistuned_full: ||diag||=1.0801e+09  ||off-diag||=2.1388e+07  ratio off/diag=0.0198
+[16:32:55] mode-35 (idx 35) row of dK_new: diag=1.4828e+06
+[16:32:55] mode-35's strongest off-diagonal couplings (mode idx: dK value): 24:-9.754e+04, 22:7.957e+04, 11:6.103e+04, 15:-4.231e+04, 5:3.956e+04, 34:-3.754e+04, 32:3.528e+04
+[16:32:55] saved K_sec_mistuned_pattern103_full_offdiag.npy, M_sec_mistuned_pattern103_full_offdiag.npy
+[16:32:55] Computing MAC-tracked mode-35 frequency shift from the new off-diagonal-aware mistuned (K_sec, M_sec)...
+[16:32:55] u/t=0.0006 (linear-only, off-diagonal-aware ROM): MAC-best idx=32 f=655.1928 Hz MAC=0.7213 df/f=2.9479%
+[16:32:55] DONE
