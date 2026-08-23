@@ -1,0 +1,44 @@
+[
+  {
+    "mode_idx": 35,
+    "pattern_id": 103,
+    "u_over_t": 0.0006,
+    "f_lin_Hz": 636.2728899861708,
+    "f_perturbed_Hz": 655.118206876579,
+    "delta_f_over_f_pct": 2.9618293010751877,
+    "mac_idx": 32,
+    "mac_value": 0.7324665895611496,
+    "n_perturbed_nodes": 25269,
+    "t_mistune_s": 0.8630144596099854,
+    "t_static_s": 289.3471176624298,
+    "t_modal_s": 55.65999460220337
+  },
+  {
+    "mode_idx": 35,
+    "pattern_id": 103,
+    "u_over_t": 0.0012,
+    "f_lin_Hz": 636.2728899861708,
+    "f_perturbed_Hz": 655.4071431334669,
+    "delta_f_over_f_pct": 3.007240045652741,
+    "mac_idx": 32,
+    "mac_value": 0.7323742431838219,
+    "n_perturbed_nodes": 25269,
+    "t_mistune_s": 0.5240516662597656,
+    "t_static_s": 192.88379049301147,
+    "t_modal_s": 26.235147714614868
+  },
+  {
+    "mode_idx": 35,
+    "pattern_id": 103,
+    "u_over_t": 0.0019,
+    "f_lin_Hz": 636.2728899861708,
+    "f_perturbed_Hz": 655.9849170962566,
+    "delta_f_over_f_pct": 3.098046046015614,
+    "mac_idx": 32,
+    "mac_value": 0.6728086462048691,
+    "n_perturbed_nodes": 25269,
+    "t_mistune_s": 0.49497056007385254,
+    "t_static_s": 183.5929560661316,
+    "t_modal_s": 24.038952350616455
+  }
+]

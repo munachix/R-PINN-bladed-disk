@@ -1,0 +1,23 @@
+[01:28:17] ======================================================================
+[01:28:17] POINT 1 -- FULL-ORDER MISTUNED BACKBONE VALIDATION
+[01:28:17] mode=35  pattern=103
+[01:28:17] ======================================================================
+[01:28:19] pattern 103 delta stats: min=-0.0084 max=0.0398 n_nonzero=36
+[01:28:44] MAPDL 25.2 launched.
+[01:28:44] --- MISTUNED mode 35, pattern 103, u/t=0.0006, f_lin=636.2729 Hz ---
+[01:29:57]   mistuning material setup done in 1.1s
+[01:42:57]   static NLGEOM solve done in 779.7s
+[01:43:44]   prestressed modal solve done in 47.2s
+[01:43:49]   RESULT: f_new=648.5885 Hz (MAC=0.5747), Delta f/f = 1.9356%
+[01:43:49] --- MISTUNED mode 35, pattern 103, u/t=0.0012, f_lin=636.2729 Hz ---
+[01:45:06]   mistuning material setup done in 1.1s
+[01:54:46]   static NLGEOM solve done in 580.3s
+[01:55:40]   prestressed modal solve done in 54.1s
+[01:55:44]   RESULT: f_new=649.0547 Hz (MAC=0.4365), Delta f/f = 2.0089%
+[01:55:44] --- MISTUNED mode 35, pattern 103, u/t=0.0019, f_lin=636.2729 Hz ---
+[01:56:27]   mistuning material setup done in 0.9s
+[02:01:12]   static NLGEOM solve done in 284.5s
+[02:01:48]   prestressed modal solve done in 35.7s
+[02:01:51]   RESULT: f_new=649.4886 Hz (MAC=0.4992), Delta f/f = 2.0770%
+[02:01:54] MAPDL closed.
+[02:01:54] POINT 1 MISTUNED BACKBONE DONE

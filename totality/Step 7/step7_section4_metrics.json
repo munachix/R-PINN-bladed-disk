@@ -1,0 +1,179 @@
+{
+  "fig18": {
+    "slope_measured": 1.9999999999999993,
+    "R_min": 1.7567740395201825e-08,
+    "R_max": 0.008608192793648897,
+    "n": 9
+  },
+  "fig19": {
+    "slope_measured": 1.9999999999999993,
+    "slope_tensor": 1.9999999999999998,
+    "linear_fit_R2": 1.0,
+    "k_fit": 3064.6164039426635,
+    "df_max_pct": 0.9604807419475478
+  },
+  "fig20": {
+    "bandwidth_linear_Hz": 2.6956261258739005,
+    "bandwidth_min_Hz": 2.254011306629309,
+    "max_compression_pct": 16.3826435352352,
+    "n": 9
+  },
+  "fig22": {
+    "tuned reference": {
+      "mean": 1.0,
+      "max": 1.0
+    },
+    "mistuned, linear regime": {
+      "mean": 1.0,
+      "max": 1.0
+    },
+    "mistuned, weak-nonlinear regime": {
+      "mean": 1.0031754685627234,
+      "max": 1.2486696243286133
+    },
+    "mistuned, deep-nonlinear regime": {
+      "mean": 0.9548041755860707,
+      "max": 1.3033367395401
+    }
+  },
+  "fig23": {
+    "A_PlainMLP": {
+      "mape_min": 19.530567169189453,
+      "mape_max": 44.53330993652344,
+      "mape_mean": 25.674084663391113
+    },
+    "B_PINN": {
+      "mape_min": 3.549426317214966,
+      "mape_max": 104.56489562988281,
+      "mape_mean": 19.034496855735778
+    },
+    "C_RPINN": {
+      "mape_min": 0.01756134442985058,
+      "mape_max": 5.0906901359558105,
+      "mape_mean": 2.392826711572707
+    },
+    "D_ResidualMLP": {
+      "mape_min": 0.41387900710105896,
+      "mape_max": 5.060891628265381,
+      "mape_mean": 2.5458961933851243
+    },
+    "E_RPINN_NoCurric": {
+      "mape_min": 0.009776708669960499,
+      "mape_max": 4.747284889221191,
+      "mape_mean": 2.29260383406654
+    }
+  },
+  "fig24": {
+    "best_per_column": {
+      "S1 (tuned linear)": "C",
+      "S2 (mistuned linear)": "C",
+      "S3 (tuned nonlinear)": "E",
+      "S4 (mistuned nonlinear)": "E",
+      "regime linear": "E",
+      "regime weak- nonlinear": "E",
+      "regime strong- nonlinear": null
+    },
+    "C_rank_per_column": {
+      "S1 (tuned linear)": 1,
+      "S2 (mistuned linear)": 1,
+      "S3 (tuned nonlinear)": 4,
+      "S4 (mistuned nonlinear)": 4,
+      "regime linear": 2,
+      "regime weak- nonlinear": 3,
+      "regime strong- nonlinear": null
+    }
+  },
+  "fig25": {
+    "stage4_R2": {
+      "A_PlainMLP": 0.7558194180335004,
+      "B_PINN": 0.9697513304786557,
+      "C_RPINN": 0.9679154128426593,
+      "D_ResidualMLP": 0.9703228044794663,
+      "E_RPINN_NoCurric": 0.9741729287070856
+    },
+    "stage4_MAPE": {
+      "A_PlainMLP": 26.22605323791504,
+      "B_PINN": 12.510307312011719,
+      "C_RPINN": 3.5156052112579346,
+      "D_ResidualMLP": 3.5865063667297363,
+      "E_RPINN_NoCurric": 3.344757080078125
+    },
+    "best_on_stage4_R2": "E_RPINN_NoCurric",
+    "OFAT": {
+      "residual_formulation": 0.2145033864459659,
+      "physics_loss": -0.0024073916368070325,
+      "curriculum": -0.006257515864426355
+    }
+  },
+  "fig26": {
+    "BS1": {
+      "A_PlainMLP": 0.5809480222094272,
+      "B_PINN": 0.14711436696980462,
+      "C_RPINN": 1.3189824281346305,
+      "D_ResidualMLP": 1.161402160508937,
+      "E_RPINN_NoCurric": 1.2881607811070346
+    },
+    "BS2": {
+      "A_PlainMLP": 1.0080507145239799,
+      "B_PINN": 0.21078806834686448,
+      "C_RPINN": 3.259851776175565,
+      "D_ResidualMLP": 2.8360019107362477,
+      "E_RPINN_NoCurric": 3.3302783462021397
+    }
+  },
+  "fig27": {
+    "criteria_normalized": {
+      "in-dist.\naccuracy": {
+        "A": 0.0,
+        "B": 0.9797502764448806,
+        "C": 0.9713422704076389,
+        "D": 0.9823674727475536,
+        "E": 1.0
+      },
+      "worst-case\nregime": {
+        "A": 0.010569970081011555,
+        "B": 0.0,
+        "C": 0.9799807753026872,
+        "D": 0.9880019803046518,
+        "E": 1.0
+      },
+      "blind-spot\nrobustness": {
+        "A": 0.0,
+        "B": 0.8537018524343424,
+        "C": 0.9993351624856768,
+        "D": 0.9966324463800182,
+        "E": 1.0
+      },
+      "physics\nconsistency": {
+        "A": 0.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 0.0,
+        "E": 1.0
+      },
+      "distribution-\nagnostic": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "E": 0.0
+      }
+    },
+    "score_pure_accuracy": {
+      "A": 0.0,
+      "B": 0.9797502764448806,
+      "C": 0.9713422704076389,
+      "D": 0.9823674727475536,
+      "E": 1.0
+    },
+    "score_balanced": {
+      "A": 0.1026424925202529,
+      "B": 0.7146654534203326,
+      "C": 0.9862649074450989,
+      "D": 0.8410372261764327,
+      "E": 0.9
+    },
+    "winner_pure_accuracy": "E",
+    "winner_balanced": "C"
+  }
+}

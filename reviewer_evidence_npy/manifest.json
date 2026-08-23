@@ -1,0 +1,832 @@
+{
+  "01_cubic_tensor_definition": {
+    "file": "01_cubic_tensor_definition.npz",
+    "size_mb": 0.638,
+    "description": "Reviewer comment #1: exact object stored/contracted for the cubic restoring force. Answers whether the FULL 4th-order tensor K3_ijkl is stored (it is NOT: only n_sec diagonal-direction slabs K3[p]_ij = Lambda_ijpp are kept), states the 1/6 cubic-force prefactor and 1/3 Jacobian self-term prefactor, the symmetry assumption, and the finite-difference derivation with its runtime self-test tolerances (oddness, slab asymmetry, single-mode exactness, Jacobian FD error).",
+    "arrays": {
+      "K3_slabs": {
+        "shape": [
+          50,
+          50,
+          50
+        ],
+        "dtype": "float64"
+      },
+      "K3_slab_directions": {
+        "shape": [
+          50
+        ],
+        "dtype": "int64"
+      },
+      "K2_slabs_zeroed": {
+        "shape": [
+          50,
+          50,
+          50
+        ],
+        "dtype": "float64"
+      },
+      "K2_slab_directions": {
+        "shape": [
+          50
+        ],
+        "dtype": "int64"
+      },
+      "K_linear_diag": {
+        "shape": [
+          50
+        ],
+        "dtype": "float64"
+      },
+      "M_linear_diag": {
+        "shape": [
+          50
+        ],
+        "dtype": "float64"
+      },
+      "verification_check_names": {
+        "shape": [
+          9
+        ],
+        "dtype": "<U25"
+      },
+      "verification_check_values": {
+        "shape": [
+          9
+        ],
+        "dtype": "float64"
+      },
+      "cubic_force_prefactor": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "jacobian_self_term_prefactor": {
+        "shape": [],
+        "dtype": "float64"
+      }
+    }
+  },
+  "02_harmonic_content": {
+    "file": "02_harmonic_content.npz",
+    "size_mb": 0.001,
+    "description": "Reviewer comment #2: harmonic content used at each stage of the pipeline. solver_harmonics = harmonics retained by the AFT-HBM solver (odd-only, cubic K3). network_output_harmonics = harmonics the R-PINN predicts (h=1 fundamental + h=3, two output heads). physics_residual_harmonics = harmonics on which the HBM physics-informed residual loss is enforced (fundamental ONLY; h=3 uses a separate weak-supervision label loss with weight w_h3). h3_weak_loss_weight is that weight. convergence_check_relerr is the measured max relative change in the fundamental amplitude when re-solving with H={1,3,5} instead of the stored H={1,3} (the reviewer-requested convergence check; must stay below the 2% tolerance quoted in the note).",
+    "arrays": {
+      "solver_harmonics": {
+        "shape": [
+          2
+        ],
+        "dtype": "int64"
+      },
+      "network_output_harmonics": {
+        "shape": [
+          2
+        ],
+        "dtype": "int64"
+      },
+      "physics_residual_harmonics": {
+        "shape": [
+          1
+        ],
+        "dtype": "int64"
+      },
+      "h3_weak_loss_weight": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "convergence_check_relerr": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "convergence_check_tolerance": {
+        "shape": [],
+        "dtype": "float64"
+      }
+    }
+  },
+  "03_amplitude_convention": {
+    "file": "03_amplitude_convention.npz",
+    "size_mb": 0.008,
+    "description": "Reviewer comment #3: single authoritative definition of the amplitude measure u/t = (tip displacement) / (blade thickness), dimensionless, used consistently to build the whole dataset. uot_grid[m, k] / df_pct_grid[m, k] / nl_ratio_grid[m, k] are the amplitude sweep (u/t), the resulting resonance-frequency shift (100*df/f, i.e. already the percentage convention -- write 100*u/t if you want the % form of the amplitude itself), and the nonlinear-force/linear-force ratio at each swept amplitude step k, for backbone-tracked mode row m (mode_ids gives the physical mode index per row). u_over_t_target_perturbation is the nominal (u/t) used for the finite-difference tangent-stiffness probe in Step 3 (0.001). u_over_t_max_reported is the largest (u/t) actually swept/reported anywhere in the backbone study (~0.0265, i.e. 2.65% -- this is the number that should reconcile the '2.65%' text references). uot_top_step8 is the corresponding top (u/t) used in the Step 8 cluster-compression study (should match to within numerical noise).",
+    "arrays": {
+      "mode_ids": {
+        "shape": [
+          36
+        ],
+        "dtype": "int64"
+      },
+      "uot_grid": {
+        "shape": [
+          36,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "df_pct_grid": {
+        "shape": [
+          36,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "nl_ratio_grid": {
+        "shape": [
+          36,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "u_over_t_target_perturbation": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "u_over_t_max_reported": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "uot_top_step8": {
+        "shape": [],
+        "dtype": "float64"
+      }
+    }
+  },
+  "04_ablation_ofat": {
+    "file": "04_ablation_ofat.npz",
+    "size_mb": 0.007,
+    "description": "Reviewer comment #4: the strengthened, one-factor-at-a-time ablation. Five models: A=plain MLP (no residual, no physics), B=PINN (physics loss, direct prediction, no residual), C=R-PINN (proposed: residual + physics + curriculum), D=Residual-MLP (residual, NO physics loss -- the reviewer-requested control), E=R-PINN without curriculum (residual + physics, trained directly on Stage-4 -- the second reviewer-requested control). factorial_* arrays give, for every (factor, comparison, stage) row of ablation_factorial.csv: the higher/lower R2 and MAPE and the resulting delta. factor_names labels each row's isolated ingredient: 'residual_formulation' (D-A), 'physics_loss' (C-D), 'curriculum' (C-E). stage4_ofat_delta_R2 are the three headline Stage-4 numbers reproduced independently from Step 7's own recomputation (should match the Step-5-derived ones to confirm no drift): residual formulation is the dominant contributor (~+0.190), physics loss is a smaller but positive top-up (~+0.012), curriculum is slightly negative in-distribution (~-0.003) -- i.e. the previously-implied 'PINN's residual anchor is the main driver' reading is corrected here per the reviewer's note that Stage-4 (R-PINN - PINN) < (PINN - MLP).",
+    "arrays": {
+      "model_letters": {
+        "shape": [
+          5
+        ],
+        "dtype": "<U1"
+      },
+      "model_names": {
+        "shape": [
+          5
+        ],
+        "dtype": "<U20"
+      },
+      "factorial_factor": {
+        "shape": [
+          20
+        ],
+        "dtype": "<U33"
+      },
+      "factorial_comparison": {
+        "shape": [
+          20
+        ],
+        "dtype": "<U3"
+      },
+      "factorial_stage": {
+        "shape": [
+          20
+        ],
+        "dtype": "int64"
+      },
+      "factorial_R2_hi": {
+        "shape": [
+          20
+        ],
+        "dtype": "float64"
+      },
+      "factorial_R2_lo": {
+        "shape": [
+          20
+        ],
+        "dtype": "float64"
+      },
+      "factorial_dR2": {
+        "shape": [
+          20
+        ],
+        "dtype": "float64"
+      },
+      "factorial_MAPE_hi": {
+        "shape": [
+          20
+        ],
+        "dtype": "float64"
+      },
+      "factorial_MAPE_lo": {
+        "shape": [
+          20
+        ],
+        "dtype": "float64"
+      },
+      "factorial_dMAPE_reduction": {
+        "shape": [
+          20
+        ],
+        "dtype": "float64"
+      },
+      "table_letter": {
+        "shape": [
+          20
+        ],
+        "dtype": "<U1"
+      },
+      "table_stage": {
+        "shape": [
+          20
+        ],
+        "dtype": "int64"
+      },
+      "table_R2": {
+        "shape": [
+          20
+        ],
+        "dtype": "float64"
+      },
+      "table_R2_lo95": {
+        "shape": [
+          20
+        ],
+        "dtype": "float64"
+      },
+      "table_R2_hi95": {
+        "shape": [
+          20
+        ],
+        "dtype": "float64"
+      },
+      "table_MAPE": {
+        "shape": [
+          20
+        ],
+        "dtype": "float64"
+      },
+      "table_SMAPE": {
+        "shape": [
+          20
+        ],
+        "dtype": "float64"
+      },
+      "table_NRMSE": {
+        "shape": [
+          20
+        ],
+        "dtype": "float64"
+      },
+      "table_n": {
+        "shape": [
+          20
+        ],
+        "dtype": "int64"
+      },
+      "stage4_ofat_factor_names": {
+        "shape": [
+          3
+        ],
+        "dtype": "<U20"
+      },
+      "stage4_ofat_delta_R2": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64"
+      }
+    }
+  },
+  "05_dataset_split_leakage": {
+    "file": "05_dataset_split_leakage.npz",
+    "size_mb": 0.003,
+    "description": "Reviewer comment #5: dataset split policy and leakage check. Counts are given per curriculum stage (1=tuned linear, 2=mistuned linear, 3=tuned nonlinear, 4=mistuned nonlinear). n_rows = total HBM samples generated for that stage; a 'sample' is one (mistuning pattern, mode, engine order, force level, frequency point, sweep direction) tuple, consistent with the reviewer's proposed definition. n_train / n_val / n_test are the 80/10/10 pattern-level split sizes; n_blind1 / n_blind2 are the two held-out force-band ('blind spot') sample counts (BS1 = onset band, BS2 = deep-nonlinear band, defined in mechanical_analysis_summary.md); n_failed is the count of NON-CONVERGED HBM points discarded before any split (Stage 4: 46,463 of 340,800 rows, 13.6% -- concentrated in the deep-nonlinear fold region per the manuscript's own description; see 06_nonconverged_and_branchjump.npz for the converged-fraction detail). n_test_patterns is 0 for the tuned stages (S1, S3) because there is no mistuning pattern to split on when the disk is tuned -- those stages use a conventional row-level split instead, exactly as flagged by the reviewer. test_patterns_stage2 / test_patterns_stage4 are the actual held-out pattern IDs for the two mistuned stages; same_test_patterns_stage2_and_stage4 confirms (True/False) that the SAME 20 mistuning patterns are excluded from training in both stages, which is the leakage-prevention property the reviewer asked to have stated explicitly.",
+    "arrays": {
+      "stage_ids": {
+        "shape": [
+          4
+        ],
+        "dtype": "int64"
+      },
+      "n_rows": {
+        "shape": [
+          4
+        ],
+        "dtype": "int64"
+      },
+      "n_train": {
+        "shape": [
+          4
+        ],
+        "dtype": "int64"
+      },
+      "n_val": {
+        "shape": [
+          4
+        ],
+        "dtype": "int64"
+      },
+      "n_test": {
+        "shape": [
+          4
+        ],
+        "dtype": "int64"
+      },
+      "n_blind1_onset": {
+        "shape": [
+          4
+        ],
+        "dtype": "int64"
+      },
+      "n_blind2_deep": {
+        "shape": [
+          4
+        ],
+        "dtype": "int64"
+      },
+      "n_failed_nonconverged": {
+        "shape": [
+          4
+        ],
+        "dtype": "int64"
+      },
+      "n_test_patterns": {
+        "shape": [
+          4
+        ],
+        "dtype": "int64"
+      },
+      "test_patterns_stage2": {
+        "shape": [
+          20
+        ],
+        "dtype": "int64"
+      },
+      "test_patterns_stage4": {
+        "shape": [
+          20
+        ],
+        "dtype": "int64"
+      },
+      "same_test_patterns_stage2_and_stage4": {
+        "shape": [],
+        "dtype": "bool"
+      },
+      "split_train_frac": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "split_val_frac": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "split_test_frac": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "total_mistuning_patterns": {
+        "shape": [],
+        "dtype": "int64"
+      }
+    }
+  },
+  "06_nonconverged_and_branchjump": {
+    "file": "06_nonconverged_and_branchjump.npz",
+    "size_mb": 0.018,
+    "description": "Reviewer comment #6: quantifies which samples are discarded (non-converged) vs retained (branch-jump), and whether errors are reported separately near folds. n_rows/n_failed/n_converged/converged_frac are given per curriculum stage (order matches stage_ids: 1,2,3,4); non-converged points are concentrated in Stage 4 (deep nonlinear, mistuned): 46,463 / 340,800 rows failed to converge (13.6%) and are EXCLUDED from train/val/test by construction (see 05_dataset_split_leakage). frf_R2 / frf_MAPE / frf_domega / frf_AF / frf_rogue_ok / frf_uot_bin / frf_mode / frf_eo / frf_pid are the full per-FRF-curve mechanical metrics (597 curves, held-out test set) from Step 6's mechanical_metrics.csv -- the raw table behind every AF/VLF/rogue-blade number quoted in the paper, so fold-region accuracy can be recomputed with any stratification a reviewer wants. fold_region_idx marks the top-decile-by-|frequency-shift| curves (a reasonable proxy for 'closest to the nonlinear fold'); fold_region_R2_mean / fold_region_MAPE_mean vs non_fold_R2_mean / non_fold_MAPE_mean let you check directly whether the global R2 (paper_subsection.md Sec 2) is hiding local fold-region failure, addressing the reviewer's explicit concern. upsweep_* reproduce the branch-jump (up-sweep, RETAINED) stratified accuracy already reported in Step 6's paper_subsection.md Sec 4.2 (R2=0.7898, MAPE=55.02% on n=8374 up-sweep samples) -- notably far worse than the Stage-4 headline R2=0.9673, which is exactly the local-failure-hidden-by-global-R2 effect the reviewer flagged; this should be reported explicitly in the revised manuscript rather than only the aggregate number.",
+    "arrays": {
+      "stage_ids": {
+        "shape": [
+          4
+        ],
+        "dtype": "int64"
+      },
+      "n_rows": {
+        "shape": [
+          4
+        ],
+        "dtype": "int64"
+      },
+      "n_failed_nonconverged": {
+        "shape": [
+          4
+        ],
+        "dtype": "int64"
+      },
+      "n_converged": {
+        "shape": [
+          4
+        ],
+        "dtype": "int64"
+      },
+      "converged_frac": {
+        "shape": [
+          4
+        ],
+        "dtype": "float64"
+      },
+      "frf_R2": {
+        "shape": [
+          597
+        ],
+        "dtype": "float64"
+      },
+      "frf_MAPE": {
+        "shape": [
+          597
+        ],
+        "dtype": "float64"
+      },
+      "frf_domega": {
+        "shape": [
+          597
+        ],
+        "dtype": "float64"
+      },
+      "frf_AF": {
+        "shape": [
+          597
+        ],
+        "dtype": "float64"
+      },
+      "frf_rogue_ok": {
+        "shape": [
+          597
+        ],
+        "dtype": "int64"
+      },
+      "frf_uot_bin": {
+        "shape": [
+          597
+        ],
+        "dtype": "int64"
+      },
+      "frf_mode": {
+        "shape": [
+          597
+        ],
+        "dtype": "int64"
+      },
+      "frf_eo": {
+        "shape": [
+          597
+        ],
+        "dtype": "int64"
+      },
+      "frf_pid": {
+        "shape": [
+          597
+        ],
+        "dtype": "int64"
+      },
+      "fold_region_idx": {
+        "shape": [
+          59
+        ],
+        "dtype": "int64"
+      },
+      "non_fold_idx": {
+        "shape": [
+          538
+        ],
+        "dtype": "int64"
+      },
+      "fold_region_R2_mean": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "fold_region_MAPE_mean": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "non_fold_R2_mean": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "non_fold_MAPE_mean": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "upsweep_n": {
+        "shape": [],
+        "dtype": "int64"
+      },
+      "upsweep_R2": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "upsweep_MAPE_pct": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "upsweep_NRMSE": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "global_stage4_R2_for_comparison": {
+        "shape": [],
+        "dtype": "float64"
+      }
+    }
+  },
+  "07_physical_claims_evidence": {
+    "file": "07_physical_claims_evidence.npz",
+    "size_mb": 0.004,
+    "description": "Reviewer comment #7: quantitative evidence backing (or softening) the manuscript's physical claims. stage4_R2 / stage4_MAPE (per model A-E) and ofat_delta_R2 reproduce the clean one-factor-at-a-time attribution (residual formulation dominant, physics loss a smaller positive top-up, curriculum ~neutral in-distribution) -- this is the number that should replace any stronger/looser claim about which ingredient matters most. balanced_score_by_model / pure_accuracy_score_by_model (Fig 27 decision aid) show that on RAW held-out Stage-4 accuracy alone the proposed model (C) is NOT the single best scorer -- model E (no curriculum) edges it on R2 and model D (no physics) edges it on MAPE -- while C is the best BALANCED / all-rounder choice (top-2 in every regime and stage, best worst-case-regime R2 among physics-carrying models, and the only one auditable against the governing HBM equation). This supports using 'best balanced / production surrogate' language rather than 'best in every metric'. blindspot_ratio_BS1 / blindspot_ratio_BS2 (per model) quantify each model's extrapolation cost outside its training amplitude range -- relevant to any claim about generalization. unphysical_prediction_fraction_frf_level is an independent, FRF-level recomputation of the 'predicted response exceeds the linear baseline near resonance' diagnostic (a cubic-hardening passive structure should not show this) as a cross-check on the Sec 4.1 number; use it to calibrate language such as 'in a frequency-response sense, hardening can still exceed the linear response over part of the shoulder' rather than an unconditional 'never increases energy' claim, per the reviewer's caution. cubic_signature_slope_measured / cubic_signature_slope_tensor are the two independent slope-2 checks (log-log activation-ratio vs u/t, and K3-tensor contraction) that support -- but do NOT by themselves establish -- any fatigue-relevant claim; no stress-recovery or fatigue-damage step exists anywhere in this pipeline, so any fatigue-life wording in the manuscript is unsupported by the present artefacts and should read 'response prediction relevant to fatigue assessment' per the reviewer's suggested phrasing.",
+    "arrays": {
+      "model_letters": {
+        "shape": [
+          5
+        ],
+        "dtype": "<U1"
+      },
+      "stage4_R2": {
+        "shape": [
+          5
+        ],
+        "dtype": "float64"
+      },
+      "stage4_MAPE": {
+        "shape": [
+          5
+        ],
+        "dtype": "float64"
+      },
+      "ofat_factor_names": {
+        "shape": [
+          3
+        ],
+        "dtype": "<U20"
+      },
+      "ofat_delta_R2": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64"
+      },
+      "balanced_score_by_model": {
+        "shape": [
+          5
+        ],
+        "dtype": "float64"
+      },
+      "pure_accuracy_score_by_model": {
+        "shape": [
+          5
+        ],
+        "dtype": "float64"
+      },
+      "winner_balanced": {
+        "shape": [],
+        "dtype": "<U1"
+      },
+      "winner_pure_accuracy": {
+        "shape": [],
+        "dtype": "<U1"
+      },
+      "blindspot_ratio_BS1": {
+        "shape": [
+          5
+        ],
+        "dtype": "float64"
+      },
+      "blindspot_ratio_BS2": {
+        "shape": [
+          5
+        ],
+        "dtype": "float64"
+      },
+      "unphysical_prediction_fraction_frf_level": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "unphysical_fraction_stage4_reported_text": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "unphysical_fraction_stage3_reported_text": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "cubic_signature_slope_measured": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "cubic_signature_slope_tensor": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "cubic_signature_linear_fit_R2": {
+        "shape": [],
+        "dtype": "float64"
+      }
+    }
+  },
+  "08_cluster_bandwidth_compression": {
+    "file": "08_cluster_bandwidth_compression.npz",
+    "size_mb": 0.007,
+    "description": "Reviewer comment #8: quantitative modal-eigenvalue evidence for the 1B-cluster bandwidth compression claim (per-mode table, N=36 modes of the 1B cluster). f_lin_Hz = linear natural frequency of each 1B-cluster mode. chi_self = |Lambda_kkkk|, the diagonal cubic self-coupling coefficient (from the k-th slab of the Step-3 cubic tensor). chi_slab_frobenius = ||K3^(k)||_F, the full slab norm (correlates with chi_self at r~0.97 per the Step-8 caption). kappa_modal_hardening = (3/16) * chi_k / omega_k^2, the single-mode-HBM modal hardening coefficient -- THIS is the explicit modal-eigenvalue argument the reviewer asked for: the 1/omega^2 weighting means low-frequency (compliant) modes in the cluster harden fastest, so the band closes from below. delta_f_over_f_pct / delta_f_Hz are the measured backbone shift at the top swept amplitude (u/t = uot_top), confirming the kappa prediction (correlation with f_lin is r=-0.84, i.e. lower-frequency modes shift more, exactly as kappa predicts). nd_fe_verified gives the ANSYS-FE-verified nodal diameter for the three modes actually used as R-PINN training targets (mode 35 -> ND 8, 34 -> ND 5, 32 -> ND 9; -1 = not one of the FE-verified target modes, i.e. background 1B-cluster modes used only for the bandwidth-compression argument, not for training). bandwidth_linear_Hz / bandwidth_min_Hz / compression_pct are the headline compression numbers (2.696 -> 2.254 Hz, 16.4%). lower_edge_rise_Hz / upper_edge_rise_Hz show the band closes almost entirely from the LOWER edge (0.51 Hz rise) rather than symmetrically (upper edge only 0.06 Hz), consistent with the 1/omega^2 argument. corr_freq_selfcoupling / corr_freq_relshift are the two correlation coefficients quoted above. eigenvalue_argument is the exact one-line closed-form formula used (LaTeX-safe string).",
+    "arrays": {
+      "mode": {
+        "shape": [
+          36
+        ],
+        "dtype": "int64"
+      },
+      "f_lin_Hz": {
+        "shape": [
+          36
+        ],
+        "dtype": "float64"
+      },
+      "chi_self_abs_Lambda_kkkk": {
+        "shape": [
+          36
+        ],
+        "dtype": "float64"
+      },
+      "chi_slab_frobenius": {
+        "shape": [
+          36
+        ],
+        "dtype": "float64"
+      },
+      "kappa_modal_hardening": {
+        "shape": [
+          36
+        ],
+        "dtype": "float64"
+      },
+      "delta_f_over_f_pct_at_top_amp": {
+        "shape": [
+          36
+        ],
+        "dtype": "float64"
+      },
+      "delta_f_Hz_at_top_amp": {
+        "shape": [
+          36
+        ],
+        "dtype": "float64"
+      },
+      "nd_fe_verified": {
+        "shape": [
+          36
+        ],
+        "dtype": "int64"
+      },
+      "bandwidth_linear_Hz": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "bandwidth_min_Hz": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "compression_pct": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "lower_edge_rise_Hz": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "upper_edge_rise_Hz": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "corr_freq_selfcoupling": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "corr_freq_relshift": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "uot_top": {
+        "shape": [],
+        "dtype": "float64"
+      },
+      "eigenvalue_argument": {
+        "shape": [],
+        "dtype": "<U164"
+      },
+      "figure_caption": {
+        "shape": [],
+        "dtype": "<U1114"
+      }
+    }
+  },
+  "09_figure_data_stage4_frf_metrics": {
+    "file": "09_figure_data_stage4_frf_metrics.npz",
+    "size_mb": 0.032,
+    "description": "Reviewer comment #9 support data: the complete per-FRF-curve table (597 held-out test FRFs, Stage 4) behind every figure in Step 6/7 that reports AF, VLF, frequency shift, or rogue-blade identification -- i.e. exactly the numbers a reader would need to redraw any of those figures with fully self-contained, correctly-labelled axes/units as the reviewer requested (units: A_max_* dimensionless secondary-basis modal amplitude; AF_*/VLF_* dimensionless ratios; domega_* relative frequency shift, dimensionless fraction of omega_lin; R2/MAPE standard regression metrics; uot_bin is an integer force-level bin index, NOT u/t itself -- pair with 03_amplitude_convention.npz for the physical u/t values). One row per (mode, engine order, mistuning pattern, force bin) FRF curve.",
+    "arrays": {
+      "A_max_true": {
+        "shape": [
+          597
+        ],
+        "dtype": "float64"
+      },
+      "A_max_pred": {
+        "shape": [
+          597
+        ],
+        "dtype": "float64"
+      },
+      "A_max_lin": {
+        "shape": [
+          597
+        ],
+        "dtype": "float64"
+      },
+      "AF_true": {
+        "shape": [
+          597
+        ],
+        "dtype": "float64"
+      },
+      "AF_pred": {
+        "shape": [
+          597
+        ],
+        "dtype": "float64"
+      },
+      "VLF_true": {
+        "shape": [
+          597
+        ],
+        "dtype": "float64"
+      },
+      "VLF_pred": {
+        "shape": [
+          597
+        ],
+        "dtype": "float64"
+      },
+      "domega_true": {
+        "shape": [
+          597
+        ],
+        "dtype": "float64"
+      },
+      "domega_pred": {
+        "shape": [
+          597
+        ],
+        "dtype": "float64"
+      },
+      "R2": {
+        "shape": [
+          597
+        ],
+        "dtype": "float64"
+      },
+      "MAPE": {
+        "shape": [
+          597
+        ],
+        "dtype": "float64"
+      },
+      "mode": {
+        "shape": [
+          597
+        ],
+        "dtype": "int64"
+      },
+      "eo": {
+        "shape": [
+          597
+        ],
+        "dtype": "int64"
+      },
+      "pid": {
+        "shape": [
+          597
+        ],
+        "dtype": "int64"
+      },
+      "uot_bin": {
+        "shape": [
+          597
+        ],
+        "dtype": "int64"
+      },
+      "n_pts": {
+        "shape": [
+          597
+        ],
+        "dtype": "int64"
+      },
+      "rogue_true": {
+        "shape": [
+          597
+        ],
+        "dtype": "int64"
+      },
+      "rogue_pred": {
+        "shape": [
+          597
+        ],
+        "dtype": "int64"
+      },
+      "rogue_ok": {
+        "shape": [
+          597
+        ],
+        "dtype": "int64"
+      }
+    }
+  }
+}

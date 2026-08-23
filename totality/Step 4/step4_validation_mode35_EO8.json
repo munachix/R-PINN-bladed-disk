@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "f_lin": 636.4313545554196,
+    "mode": 35,
+    "EO": 8,
+    "n_freq": 200,
+    "halfwidth_rel": 0.018,
+    "bidirectional": true
+  },
+  "per_level": [
+    {
+      "level_idx": 0,
+      "u_over_t": 0.0005,
+      "alpha": 0.0012019002215519926,
+      "f_pk_up": 636.3835124792754,
+      "Q_pk_up": 1.538064592570046e-07,
+      "df_pct_up": -0.007517240595040581,
+      "f_pk_dn": 636.3835124792754,
+      "Q_pk_dn": 1.5380645916451473e-07,
+      "df_pct_dn": -0.007517240595040581,
+      "conv_rate": 1.0,
+      "n_conv": 400,
+      "n_tot": 400,
+      "fold": null
+    },
+    {
+      "level_idx": 1,
+      "u_over_t": 0.0025,
+      "alpha": 0.006009501107759963,
+      "f_pk_up": 636.4791966315638,
+      "Q_pk_up": 7.688943228109819e-07,
+      "df_pct_up": 0.007517240595040581,
+      "f_pk_dn": 636.4791966315638,
+      "Q_pk_dn": 7.68894322886464e-07,
+      "df_pct_dn": 0.007517240595040581,
+      "conv_rate": 1.0,
+      "n_conv": 400,
+      "n_tot": 400,
+      "fold": null
+    },
+    {
+      "level_idx": 2,
+      "u_over_t": 0.0075,
+      "alpha": 0.018028503323279887,
+      "f_pk_up": 636.7663154052449,
+      "Q_pk_up": 2.282450201431294e-06,
+      "df_pct_up": 0.05263110427035242,
+      "f_pk_dn": 636.7663154052449,
+      "Q_pk_dn": 2.282450203346841e-06,
+      "df_pct_dn": 0.05263110427035242,
+      "conv_rate": 1.0,
+      "n_conv": 400,
+      "n_tot": 400,
+      "fold": null
+    },
+    {
+      "level_idx": 3,
+      "u_over_t": 0.015,
+      "alpha": 0.036057006646559774,
+      "f_pk_up": 637.8236016592681,
+      "Q_pk_up": 4.308071138318374e-06,
+      "df_pct_up": 0.21875840872438587,
+      "f_pk_dn": 637.6304942593354,
+      "Q_pk_dn": 4.2570419972340715e-06,
+      "df_pct_dn": 0.18841618900964163,
+      "conv_rate": 0.9575,
+      "n_conv": 383,
+      "n_tot": 400,
+      "fold": {
+        "f_jump": 637.8885457194701,
+        "rel_gap": 0.24067471241752716,
+        "Q_up_at_jump": 4.307759889478753e-06,
+        "Q_down_at_jump": 3.0332860287689102e-06,
+        "Q_max_pre_jump": 5.295420727454163e-06,
+        "Q_max_post_jump": 5.295420727454163e-06
+      }
+    },
+    {
+      "level_idx": 4,
+      "u_over_t": 0.023,
+      "alpha": 0.055287410191391655,
+      "f_pk_up": 637.0537328608302,
+      "Q_pk_up": 4.9584913698586944e-06,
+      "df_pct_up": 0.09779189867937671,
+      "f_pk_dn": 636.6705886179041,
+      "Q_pk_dn": 4.702892379512659e-06,
+      "df_pct_dn": 0.037589923999199235,
+      "conv_rate": 0.855,
+      "n_conv": 342,
+      "n_tot": 400,
+      "fold": {
+        "f_jump": 636.7676294394313,
+        "rel_gap": 0.3032082197316687,
+        "Q_up_at_jump": 4.7661619252560446e-06,
+        "Q_down_at_jump": 6.8415750091457855e-06,
+        "Q_max_pre_jump": 6.844844396785901e-06,
+        "Q_max_post_jump": 6.844844396785901e-06
+      }
+    }
+  ],
+  "backbone_step3": {
+    "recorded": true,
+    "method": "eigenvalue_at_u_over_t_envelope (v2 \u2014 apples-to-apples against Step 3's stored max_df_pct_in_range; the prior check incorrectly compared sweep-peak df% to Step 3 backbone, which the upper-fold jump cannot reach)",
+    "step3_max_df_pct": 3.2536521228173902,
+    "recomputed_max_df_pct": -0.022318421186794973,
+    "difference": -3.2759705440041853,
+    "tol": 0.6507304245634781,
+    "ok": false,
+    "eigval_backbone_per_level": [
+      {
+        "u_over_t": 0.0005,
+        "target_modal_q": 1.5391546448023385e-07,
+        "df_pct_eigval": 0.0010974511557206982,
+        "df_pct_sweep": -0.007517240595040581
+      },
+      {
+        "u_over_t": 0.0025,
+        "target_modal_q": 7.695773224011692e-07,
+        "df_pct_eigval": -0.02750974802874502,
+        "df_pct_sweep": 0.007517240595040581
+      },
+      {
+        "u_over_t": 0.0075,
+        "target_modal_q": 2.3087319672035078e-06,
+        "df_pct_eigval": -0.027282706587450672,
+        "df_pct_sweep": 0.05263110427035242
+      },
+      {
+        "u_over_t": 0.015,
+        "target_modal_q": 4.6174639344070155e-06,
+        "df_pct_eigval": -0.026350797298080417,
+        "df_pct_sweep": 0.21875840872438587
+      },
+      {
+        "u_over_t": 0.023,
+        "target_modal_q": 7.080111366090756e-06,
+        "df_pct_eigval": -0.022318421186794973,
+        "df_pct_sweep": 0.09779189867937671
+      }
+    ]
+  },
+  "checks": {
+    "hardening": {
+      "passed": false,
+      "monotone": false,
+      "all_positive": false,
+      "df_pcts": [
+        -0.007517240595040581,
+        0.007517240595040581,
+        0.05263110427035242,
+        0.21875840872438587,
+        0.09779189867937671
+      ],
+      "method": "converged-only peak picking \u2014 fold-jump points (which are typically non-converged at high force) are excluded so the trend is measured on physically consistent samples"
+    },
+    "convergence": {
+      "passed": false,
+      "min_rate": 0.99,
+      "bad_levels": [
+        3,
+        4
+      ]
+    },
+    "backbone_consistency": {
+      "passed": false,
+      "step3_max_df": 3.2536521228173902,
+      "recomputed_max_df": -0.022318421186794973,
+      "diff": -3.2759705440041853,
+      "method": "eigenvalue_at_u_over_t_envelope"
+    },
+    "fold_detection": {
+      "passed": true,
+      "n_supercritical": 0,
+      "n_with_fold": 0,
+      "fold_freqs": [
+        null,
+        null,
+        null,
+        637.8885457194701,
+        636.7676294394313
+      ]
+    },
+    "cubic_slope3": {
+      "passed": true,
+      "slope": 3.096119643056282,
+      "target": 3.0,
+      "tol": 0.3
+    }
+  },
+  "overall_pass": false
+}

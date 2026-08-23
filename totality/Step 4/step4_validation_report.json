@@ -1,0 +1,165 @@
+{
+  "A_convergence": {
+    "name": "A_convergence_rate",
+    "threshold_pct": 99.5,
+    "rate_pct": 86.38205685189078,
+    "per_stage": {
+      "stage3_tuned_nl": {
+        "n_samples": 1704,
+        "n_converged": 1525,
+        "rate_pct": 89.49530516431925,
+        "n_nonconv": 179,
+        "n_rescued_by_homotopy": 8,
+        "branch_hist": {
+          "ok": 1517,
+          "stall": 0,
+          "singular": 0,
+          "not_conv": 0,
+          "homotopy_ok_lin": 1,
+          "homotopy_ok_zero": 1,
+          "homotopy_ok_force": 0,
+          "homotopy_ok_fine": 4,
+          "homotopy_ok_relaxed": 2,
+          "homotopy_fail": 179
+        }
+      },
+      "stage4_mistuned_nl": {
+        "n_samples": 340800,
+        "n_converged": 294337,
+        "rate_pct": 86.36649061032864,
+        "n_nonconv": 46463,
+        "n_rescued_by_homotopy": 13343,
+        "branch_hist": {
+          "ok": 280994,
+          "stall": 0,
+          "singular": 0,
+          "not_conv": 0,
+          "homotopy_ok_lin": 7198,
+          "homotopy_ok_zero": 2347,
+          "homotopy_ok_force": 1248,
+          "homotopy_ok_fine": 1814,
+          "homotopy_ok_relaxed": 736,
+          "homotopy_fail": 46463
+        }
+      }
+    },
+    "passed": false
+  },
+  "B_harmonic": {
+    "name": "B_harmonic_convergence",
+    "threshold_rel": 0.02,
+    "spotcheck_n": 20,
+    "relative_diffs": [
+      5.9047807889003556e-09,
+      4.177722865284761e-09,
+      3.5241380190620567e-09,
+      4.962841878197793e-11,
+      1.1063582842893476e-08,
+      1.317112901456563e-09,
+      7.57093384874413e-09,
+      4.330408257948733e-09,
+      2.0462699887376035e-10,
+      1.0152563590728945e-09,
+      7.293620233584345e-10,
+      1.6269515187840756e-08,
+      1.5315550458662334e-08,
+      2.7126259705751887e-09,
+      2.714667000784724e-09,
+      9.909732956409105e-10,
+      9.172419033778535e-09,
+      1.012085929653983e-08,
+      5.4906260134428695e-09,
+      1.1924485249272405e-08
+    ],
+    "max_rel_diff": 1.6269515187840756e-08,
+    "median_rel_diff": 4.254065561616747e-09,
+    "passed": true
+  },
+  "C_reciprocity": {
+    "name": "C_reciprocity",
+    "threshold_abs": 1e-08,
+    "n_tests": 20,
+    "max_rel_error": 0.0,
+    "median_rel_err": 0.0,
+    "passed": true
+  },
+  "D_tuned_consistency": {
+    "name": "D_tuned_consistency",
+    "threshold_rel": 0.012628938276506468,
+    "err_K_rel": 0.0,
+    "err_M_rel": 0.0,
+    "err_C_rel": 0.0,
+    "n_samples_tested": 200,
+    "max_rel_diff": 0.0,
+    "median_rel_diff": 0.0,
+    "passed": true
+  },
+  "E_slope3": {
+    "name": "E_residual_slope3",
+    "target_slope": 3.0,
+    "slope_tol": 0.3,
+    "per_stage": {
+      "stage3_tuned_nl": {
+        "slope": 2.976292572607648,
+        "intercept": 32.274276837666804,
+        "n_points": 1219,
+        "deviation_from_3": 0.0237074273923521
+      },
+      "stage4_mistuned_nl": {
+        "slope": 3.2902353552956582,
+        "intercept": 36.824752037597236,
+        "n_points": 235469,
+        "deviation_from_3": 0.29023535529565825
+      }
+    },
+    "max_dev_from_3": 0.29023535529565825,
+    "passed": true
+  },
+  "F_jumps": {
+    "name": "F_jump_detection",
+    "threshold_rel": 0.0378868148295194,
+    "per_stage": {
+      "stage3_tuned_nl": {
+        "n_matched": 534,
+        "n_jump_points": 2,
+        "jump_fraction_pct": 0.37453183520599254,
+        "max_rel_diff": 1.1321296356394464,
+        "median_rel_diff": 3.1117712493032483e-09
+      },
+      "stage4_mistuned_nl": {
+        "n_matched": 106800,
+        "n_jump_points": 3654,
+        "jump_fraction_pct": 3.4213483146067416,
+        "max_rel_diff": 1.8910889756124734,
+        "median_rel_diff": 5.136355849821829e-09
+      }
+    },
+    "max_jump_fraction_pct": 3.4213483146067416,
+    "passed": true,
+    "note": "Nonzero jumps are expected (hysteresis). We only FAIL this check if >25 % of matched points disagree, which would indicate solver instability rather than physical foldovers."
+  },
+  "ALL_PASSED": false,
+  "elapsed_s": 21.821847677230835,
+  "thresholds": {
+    "freq_accuracy_rel": 0.012589284411427449,
+    "freq_accuracy_rel_src": "2\u00d7 max ROM error = 2 \u00d7 0.6295% from Step 2 eigenvalue validation",
+    "damping_ratio_rel": 0.001,
+    "damping_ratio_rel_src": "10\u00d7 max deviation of modal \u03b6 from target (observed 0.00%)",
+    "Qpeak_rel": 0.012628938276506468,
+    "Qpeak_rel_src": "\u221a(freq\u00b2 + damp\u00b2) \u2014 propagated from source bounds",
+    "u_over_t_max": 0.026545316647705725,
+    "u_over_t_max_src": "Step 3 backbone_validation.json",
+    "k3_slope_tol": 0.15,
+    "k3_slope_tol_src": "Step 3 CONFIG['slope_tolerance'] = 0.15",
+    "df_pct_max": 4.880478184226085,
+    "df_pct_max_src": "1.5\u00d7 observed backbone max (3.25%) across Step 3 modes",
+    "hbm_resid_abs": 0.8878965241126958,
+    "hbm_resid_abs_src": "rel_tol \u00d7 mean(K_sec_diag) = 1e-08 \u00d7 8.879e+07",
+    "mistuning_sigma_rel": 0.3535533905932738,
+    "mistuning_sigma_rel_src": "3\u03c3 CLT bound with N=36 blades per pattern",
+    "cluster_spread_tol": 0.3,
+    "cluster_spread_tol_src": "Wei & Pierre theory \u00b120 % empirical",
+    "hbm_harm_conv_rel": 0.02,
+    "hbm_harm_conv_rel_src": "2% literature consensus for cubic NL"
+  }
+}

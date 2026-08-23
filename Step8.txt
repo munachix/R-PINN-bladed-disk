@@ -1,0 +1,30 @@
+C:\Users\Ronin\anaconda3\python.exe "C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\Step8.py"
+Serif family in use: Times New Roman
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\fig13_stage_metrics.png
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\fig14_retention.png
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\fig15_ofat_contributions.png
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\fig16_blindspot.png
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\fig17_A_pred_vs_true.png
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\fig17_B_pred_vs_true.png
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\fig17_C_pred_vs_true.png
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\fig17_D_pred_vs_true.png
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\fig17_E_pred_vs_true.png
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\fig15b_stage4_deltas.png
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\fig23_amp_error_by_model.png
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\fig24a_self_coupling_spread.png
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\fig24b_self_coupling_pattern.png
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\fig24c_hardening_coefficient.png
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\fig24d_bandwidth_compression.png
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\fig24_cluster_compression.png
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\step8_cluster_compression.csv
+wrote C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8\step8_summary.json
+
+---- Step 8 headline numbers ----
+  chi_k self-coupling range : 2.091e+15 .. 2.962e+16
+  bandwidth compression     : 16.4% (2.70 -> 2.25 Hz)
+  lower edge rises 0.51 Hz vs upper edge 0.06 Hz
+  corr(f_k, Delta f/f)      : -0.84
+
+All figures written to: C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 8
+
+Process finished with exit code 0

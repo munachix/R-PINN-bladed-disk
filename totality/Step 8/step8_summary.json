@@ -1,0 +1,30 @@
+{
+  "n_1B_modes": 36,
+  "chi_self_range": [
+    617370000000000.0,
+    2.6731937025839724e+16
+  ],
+  "chi_slab_range": [
+    9401497647942116.0,
+    3.304196154535142e+16
+  ],
+  "kappa_range": [
+    7246951.240931169,
+    313707035.3715656
+  ],
+  "corr_freq_selfcoupling": 0.3617922694573774,
+  "corr_freq_relshift": -0.8394849206951214,
+  "bandwidth_linear_Hz": 2.6956294316456706,
+  "bandwidth_min_Hz": 2.254011306629309,
+  "compression_pct": 16.38274607896515,
+  "lower_edge_rise_Hz": 0.5052647354581268,
+  "upper_edge_rise_Hz": 0.06364991621353511,
+  "uot_top": 0.026546785104558636,
+  "nd_verified": {
+    "35": 8,
+    "34": 5,
+    "32": 9
+  },
+  "eigenvalue_argument": "Delta f/f = (3/16) (chi_k / omega_k^2) a^2 ; the 1/omega^2 factor makes the low-frequency edge shift most, so the band compresses from below as amplitude increases.",
+  "figure_caption": "Amplitude-dependent compression of the 36-mode first-bending (1B) cluster, explained by the mode-dependent cubic self-coupling. (a) The diagonal cubic self-coupling coefficient $\\chi_k=|\\Lambda_{kkkk}|$ (the diagonal entry of the $k$-th slab $K_3^{(k)}$) is not uniform across the cluster; the Frobenius slab norm $\\|K_3^{(k)}\\|_F$ (grey) tracks it ($r=0.97$). (b) Self-coupling pattern indexed by frequency rank; squares mark the three FE-verified nodal-diameter target modes (mode 35/ND 8, 34/ND 5, 32/ND 9). (c) Single-mode harmonic balance gives the modal hardening coefficient $\\kappa_k=\\tfrac{3}{16}\\chi_k/\\omega_k^2$ (blue): the $1/\\omega_k^2$ weighting means the compliant low-frequency edge hardens most. The measured backbone shift $\\Delta f/f$ at $u/t=0.027$ (red triangles) confirms this, decreasing with $f_k$ ($r=-0.84$). (d) Consequently the cluster band closes from below: as $u/t$ grows, the lower edge rises 0.51 Hz while the upper edge rises only 0.06 Hz, compressing the bandwidth by 16.4% (2.70\u21922.25 Hz). All amplitudes use the consistent $u/t$ (tip displacement / blade thickness) convention."
+}

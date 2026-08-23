@@ -1,0 +1,11 @@
+[02:22:57] ======================================================================
+[02:22:57] PER-BLADE SENSITIVITY ROOT-CAUSE TEST
+[02:22:57] ======================================================================
+[02:22:59] K_full: (75807, 75807), T_f2s: (75807, 50), blade0 nodes: 329
+[02:23:28] MAPDL 25.2 launched.
+[02:24:54] perturbed K/M extraction done in 19.0s, K_pert shape=(75807, 75807)
+[02:24:54] FD dK_b_sec (blade 0): ||diag||=4.5844e+12  ||off-diag||=1.2654e+13  ratio off/diag=2.7602
+[02:24:54] mode-35 FD diagonal dK_b_sec[35,35]=7.3403e+04  vs 3*K_sec[35,35]*a_energy-fraction (need separate calc)
+[02:24:54] saved dK_b0_sec_fd.npy
+[02:24:57] MAPDL closed.
+[02:24:57] DONE

@@ -1,0 +1,112 @@
+C:\Users\Ronin\anaconda3\python.exe "C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\Step6.py"
+  totality root : C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality
+
+==============================================================================
+  STEP 6 v3 — POST-STEP-5 ANALYSIS & PAPER REPORT
+==============================================================================
+  out_dir       : F:\Ansys PINN\ROM_data\step5_rpinn
+  h5            : F:\Ansys PINN\ROM_data\step4\step4_rpinn_dataset.h5
+  cal           : F:\Ansys PINN\ROM_data\step5_audit\step5_calibration.npz
+  Step5.py      : Step5.py
+  analysis_dir  : C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 6
+  device        : cuda
+  serif font    : Times New Roman
+
+── Importing model classes from Step5.py ──
+
+── Loading Step-5 calibration ──
+  using EXACT Step-5 split from step5_split.json (test patterns: 20)
+  patterns=200  held-out test patterns: 20   [F:\Ansys PINN\ROM_data\step5_rpinn\step5_split.json]
+
+── Reading Stage-4 mistuned-NL test split (full) ──
+  full=340,800  converged=294,337  test=29,588  (8.7% of full)
+  loaded in   7.6s
+
+── Model A — loading bundle and running inference on test set ──
+  inference:   0.9s  (29,588 samples)
+
+── Model B — loading bundle and running inference on test set ──
+  inference:   0.1s  (29,588 samples)
+
+── Model C — loading bundle and running inference on test set ──
+  inference:   0.2s  (29,588 samples)
+
+── Model D — loading bundle and running inference on test set ──
+  inference:   0.1s  (29,588 samples)
+
+── Model E — loading bundle and running inference on test set ──
+  inference:   0.1s  (29,588 samples)
+
+── Grouping into FRF curves and computing mechanical metrics ──
+  built 597 FRF curves in   0.2s
+
+── Computing per-model FRF records for backbone comparison ──
+
+── Grouping into FRF curves and computing mechanical metrics ──
+  built 597 FRF curves in   0.2s
+
+── Grouping into FRF curves and computing mechanical metrics ──
+  built 597 FRF curves in   0.2s
+
+── Grouping into FRF curves and computing mechanical metrics ──
+  built 597 FRF curves in   0.2s
+
+── Grouping into FRF curves and computing mechanical metrics ──
+  built 597 FRF curves in   0.2s
+
+── Saving raw mechanical metrics to CSV ──
+  wrote mechanical_metrics.csv (597 rows)
+
+── Selecting representative FRF case studies (best / worst / median) ──
+  best-case  FRF idx 577   R² = 1.0000
+  median FRF idx 596 R² = 0.9291
+  worst-case FRF idx 391  R² = -1.6603
+
+------------------------------------------------------------------------------
+  GENERATING PLOTS  (no titles, Times New Roman, Q1 polish)
+------------------------------------------------------------------------------
+  wrote fig01_ablation_summary.png
+  wrote fig02_per_mode_breakdown.png
+  wrote fig03_per_eo_breakdown.png
+  wrote fig04_unphysical_fraction.png
+  wrote fig05_frf_envelope_best_D.png
+  wrote fig06_frf_envelope_worst_D.png
+  wrote fig07_frf_envelope_median_D.png
+  wrote fig08a_per_sector_best.png
+  wrote fig08b_envelope_best.png
+  wrote fig09a_per_sector_worst.png
+  wrote fig09b_envelope_worst.png
+  wrote fig10_AF_VLF_distribution.png
+  wrote fig11_R2_distribution_pie.png
+  wrote fig12_freq_dev_pie.png
+  wrote fig13_mistuning_variance_pie.png
+  wrote fig14_test_size_robustness.png
+  wrote fig15_gamma_per_mode.png
+  wrote fig16_hardening_signature.png
+  wrote fig17_phase_preservation.png
+  wrote fig18_h3_h1_ratio.png
+  wrote fig19_training_curves.png
+  wrote fig20_residual_distribution.png
+  wrote fig21_backbone_arc_continuation.png
+  wrote fig22_backbone_global_scatter.png
+  wrote fig23_backbone_per_model.png
+
+------------------------------------------------------------------------------
+  WRITING SELF-CONTAINED FIGURE CAPTIONS  (reviewer comment #9)
+------------------------------------------------------------------------------
+  wrote 25 caption sidecars + captions.md
+
+------------------------------------------------------------------------------
+  GENERATING MARKDOWN REPORT
+------------------------------------------------------------------------------
+  wrote paper_subsection.md  (208 lines)
+
+==============================================================================
+  DONE
+==============================================================================
+  Outputs at: C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 6
+    figures/ — 25 PNG plots (+ per-figure .caption.txt sidecars and captions.md)
+    data/    — CSV exports
+    paper_subsection.md — comprehensive report
+
+Process finished with exit code 0

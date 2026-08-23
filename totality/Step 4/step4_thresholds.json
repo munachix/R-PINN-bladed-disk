@@ -1,0 +1,22 @@
+{
+  "freq_accuracy_rel": 0.012589284411427449,
+  "freq_accuracy_rel_src": "2\u00d7 max ROM error = 2 \u00d7 0.6295% from Step 2 eigenvalue validation",
+  "damping_ratio_rel": 0.001,
+  "damping_ratio_rel_src": "10\u00d7 max deviation of modal \u03b6 from target (observed 0.00%)",
+  "Qpeak_rel": 0.012628938276506468,
+  "Qpeak_rel_src": "\u221a(freq\u00b2 + damp\u00b2) \u2014 propagated from source bounds",
+  "u_over_t_max": 0.026546785104558636,
+  "u_over_t_max_src": "Step 3 backbone_validation.json",
+  "k3_slope_tol": 0.15,
+  "k3_slope_tol_src": "Step 3 CONFIG['slope_tolerance'] = 0.15",
+  "df_pct_max": 1.4407211129213218,
+  "df_pct_max_src": "1.5\u00d7 observed backbone max (0.96%) across Step 3 modes",
+  "hbm_resid_abs": 0.8878965241126958,
+  "hbm_resid_abs_src": "rel_tol \u00d7 mean(K_sec_diag) = 1e-08 \u00d7 8.879e+07",
+  "mistuning_sigma_rel": 0.3535533905932738,
+  "mistuning_sigma_rel_src": "3\u03c3 CLT bound with N=36 blades per pattern",
+  "cluster_spread_tol": 0.3,
+  "cluster_spread_tol_src": "Wei & Pierre theory \u00b120 % empirical",
+  "hbm_harm_conv_rel": 0.02,
+  "hbm_harm_conv_rel_src": "2% literature consensus for cubic NL"
+}

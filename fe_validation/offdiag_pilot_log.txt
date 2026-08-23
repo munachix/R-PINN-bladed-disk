@@ -1,0 +1,18 @@
+[22:28:53] ======================================================================
+[22:28:53] OFF-DIAGONAL PILOT (reaction-force projection method, +-A stencil)
+[22:28:53] ======================================================================
+[22:28:59] MAPDL 25.2 launched.
+[22:28:59] --- probe mode 35, u/t=0.0003, A(scale)=1.045522e-06 ---
+[22:29:40]   [m35_plus] static NLGEOM solve done in 29.7s
+[22:30:21]   [m35_minus] static NLGEOM solve done in 29.7s
+[22:30:22]   g_cubic(diagonal, i=35) = -3.342971e+01  (even-part check: -1.659e-07, should be ~0)
+[22:30:22] --- probe mode 34, u/t=0.0003, A(scale)=1.239482e-06 ---
+[22:31:02]   [m34_plus] static NLGEOM solve done in 29.0s
+[22:31:42]   [m34_minus] static NLGEOM solve done in 28.5s
+[22:31:43]   g_cubic(diagonal, i=34) = -3.960925e+01  (even-part check: -6.047e-08, should be ~0)
+[22:31:43] --- probe mode 32, u/t=0.0003, A(scale)=1.630456e-06 ---
+[22:32:24]   [m32_plus] static NLGEOM solve done in 30.2s
+[22:33:06]   [m32_minus] static NLGEOM solve done in 29.9s
+[22:33:07]   g_cubic(diagonal, i=32) = -5.207549e+01  (even-part check: -2.926e-07, should be ~0)
+[22:33:08] MAPDL closed.
+[22:33:08] OFF-DIAGONAL PILOT DONE

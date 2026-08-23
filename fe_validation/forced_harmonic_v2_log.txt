@@ -1,0 +1,15 @@
+[19:52:17] MAPDL 25.2 launched
+[19:52:17] --- mode 35 u/t=0.001: f_lin=636.4314 A_target=4.875647e-06 A_prestress=2.437823e-06 F0=(0.03081730206220533+0.3118567110253276j) ---
+[19:53:49]   static 50.1s, harmonic 15.3s
+[19:53:50]   RESULT: |q_resp|=4.891370e-06 target A=4.875647e-06 ratio=1.0032
+[19:53:50] --- mode 35 u/t=0.002: f_lin=636.4314 A_target=9.751293e-06 A_prestress=4.875647e-06 F0=(0.24653841649784244+0.6237134220506552j) ---
+[19:54:52]   static 33.2s, harmonic 7.4s
+[19:54:53]   RESULT: |q_resp|=1.005521e-05 target A=9.751293e-06 ratio=1.0312
+[19:54:53] --- mode 34 u/t=0.001: f_lin=636.2561 A_target=5.791999e-06 A_prestress=2.896000e-06 F0=(0.034052074382618605+0.37026454056969715j) ---
+[19:56:17]   static 51.5s, harmonic 8.4s
+[19:56:18]   RESULT: |q_resp|=5.797764e-06 target A=5.791999e-06 ratio=1.0010
+[19:56:18] --- mode 32 u/t=0.001: f_lin=636.0860 A_target=7.015844e-06 A_prestress=3.507922e-06 F0=(0.026649883623200702+0.4482614307407474j) ---
+[19:57:29]   static 35.4s, harmonic 10.0s
+[19:57:29]   RESULT: |q_resp|=7.001235e-06 target A=7.015844e-06 ratio=0.9979
+[19:57:32] MAPDL closed
+[19:57:32] ALL V2 (SELF-CONSISTENT PRESTRESS) CASES DONE

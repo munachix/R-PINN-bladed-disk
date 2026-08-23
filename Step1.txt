@@ -1,0 +1,328 @@
+C:\Users\Ronin\anaconda3\python.exe "C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\step1.py"
+
+======================================================================
+  STEP 1 v6: ANSYS EXTRACTION + GEOMETRY
+======================================================================
+
+======================================================================
+  STEP 1A: LAUNCHING PyMAPDL
+======================================================================
+  MAPDL version: 25.2
+
+======================================================================
+  STEP 1B: LOADING FULL-DISK MODEL
+======================================================================
+  Loaded: ds.dat
+  Mesh: 25,835 nodes, 13,407 elements
+
+======================================================================
+  STEP 1C: ALL NODES + NAMED SELECTIONS
+======================================================================
+  25,835 nodes
+
+  'FIXED'...
+    566 nodes
+
+  'BLADETIP'...
+    21 nodes
+
+  'BLADE'...
+    329 nodes
+
+======================================================================
+  STEP 1D: REPLICATING TO ALL BLADES
+======================================================================
+  'bladetip': 21 ref nodes on blade 7
+    All 36 blades: 21 nodes — uniform ✓
+  'blade': 329 ref nodes on blade 4
+    All 36 blades: 329 nodes — uniform ✓
+
+======================================================================
+  STEP 1E: MEASURING BLADE GEOMETRY
+======================================================================
+  Outer radius: 168.01 mm
+  Tip Z extent: 29.98 mm
+  Inner radius: 87.68 mm
+  Blade span:   80.32 mm
+  Blade Z extent: 29.98 mm
+  Blade thickness (Z): min=18.50, max=29.98, mean=26.37 mm
+  Saved: blade_geometry.json
+  MAPDL closed.
+
+======================================================================
+  STEP 1I: PARSING DOF MAPPING
+======================================================================
+  75,807 equations, 25,269 nodes
+
+======================================================================
+  STEP 1J: MASTER DOF INDICES
+======================================================================
+  Blade  0: 21 tip → 63 DOFs
+  Blade  1: 21 tip → 63 DOFs
+  Blade  2: 21 tip → 63 DOFs
+  Blade 35: 21 tip → 63 DOFs
+
+  Master: 2,268  Slave: 73,539
+
+======================================================================
+  STEP 1 DONE — FILES CREATED
+======================================================================
+  ALL.zip                                           0.34 MB
+  C_r.npy                                          42.99 MB
+  C_sec.npy                                         0.02 MB
+  K2_sec.npy                                        1.00 MB
+  K2_sec_reference_softening.npy                    1.00 MB
+  K3_sec.npy                                        1.00 MB
+  K_full.npz                                       18.07 MB
+  K_r.npy                                          42.99 MB
+  K_sec.npy                                         0.02 MB
+  M_full.npz                                        3.07 MB
+  M_r.npy                                          42.99 MB
+  M_sec.npy                                         0.02 MB
+  Phi_all_modes.npy                                44.64 MB
+  Phi_sec.npy                                       0.93 MB
+  Stiff_mapped.hb                                 117.59 MB
+  Stiff_mapped.mapping                              2.88 MB
+  T_full2sec.npy                                   30.32 MB
+  T_pccms.npz                                    1327.76 MB
+  backbone_tuned_EO0_EO0.npz                        0.00 MB
+  backbone_tuned_EO12_EO12.npz                      0.00 MB
+  backbone_tuned_EO18_EO18.npz                      0.00 MB
+  backbone_tuned_EO1_EO1.npz                        0.00 MB
+  backbone_tuned_EO2_EO2.npz                        0.00 MB
+  backbone_tuned_EO3_EO3.npz                        0.00 MB
+  backbone_tuned_EO4_EO4.npz                        0.00 MB
+  backbone_tuned_EO6_EO6.npz                        0.00 MB
+  backbone_tuned_EO8_EO8.npz                        0.00 MB
+  backbone_validation.json                          0.11 MB
+  backbone_validation_report.json                   0.05 MB
+  best_model.pt                                    12.16 MB
+  blade_blade0_nodes.npy                            0.00 MB
+  blade_blade10_nodes.npy                           0.00 MB
+  blade_blade11_nodes.npy                           0.00 MB
+  blade_blade12_nodes.npy                           0.00 MB
+  blade_blade13_nodes.npy                           0.00 MB
+  blade_blade14_nodes.npy                           0.00 MB
+  blade_blade15_nodes.npy                           0.00 MB
+  blade_blade16_nodes.npy                           0.00 MB
+  blade_blade17_nodes.npy                           0.00 MB
+  blade_blade18_nodes.npy                           0.00 MB
+  blade_blade19_nodes.npy                           0.00 MB
+  blade_blade1_nodes.npy                            0.00 MB
+  blade_blade20_nodes.npy                           0.00 MB
+  blade_blade21_nodes.npy                           0.00 MB
+  blade_blade22_nodes.npy                           0.00 MB
+  blade_blade23_nodes.npy                           0.00 MB
+  blade_blade24_nodes.npy                           0.00 MB
+  blade_blade25_nodes.npy                           0.00 MB
+  blade_blade26_nodes.npy                           0.00 MB
+  blade_blade27_nodes.npy                           0.00 MB
+  blade_blade28_nodes.npy                           0.00 MB
+  blade_blade29_nodes.npy                           0.00 MB
+  blade_blade2_nodes.npy                            0.00 MB
+  blade_blade30_nodes.npy                           0.00 MB
+  blade_blade31_nodes.npy                           0.00 MB
+  blade_blade32_nodes.npy                           0.00 MB
+  blade_blade33_nodes.npy                           0.00 MB
+  blade_blade34_nodes.npy                           0.00 MB
+  blade_blade35_nodes.npy                           0.00 MB
+  blade_blade3_nodes.npy                            0.00 MB
+  blade_blade4_nodes.npy                            0.00 MB
+  blade_blade5_nodes.npy                            0.00 MB
+  blade_blade6_nodes.npy                            0.00 MB
+  blade_blade7_nodes.npy                            0.00 MB
+  blade_blade8_nodes.npy                            0.00 MB
+  blade_blade9_nodes.npy                            0.00 MB
+  blade_dK_sec.npy                                  0.72 MB
+  blade_dM_sec.npy                                  0.72 MB
+  blade_master_map.npz                              0.03 MB
+  blade_per_blade_map.npy                           0.05 MB
+  blade_rom_indices.npz                             0.03 MB
+  blade_rom_indices_step4.npz                       0.03 MB
+  blade_tip_matrix_dofs.npz                         0.03 MB
+  bladetip_per_blade_map.npy                        0.00 MB
+  cubic_tensor_definition.json                      0.00 MB
+  cyclic_symmetry_report.json                       0.00 MB
+  dK_disk_sec.npy                                   0.02 MB
+  dM_disk_sec.npy                                   0.02 MB
+  dof_mapping.npy                                   1.21 MB
+  final_evaluation.json                             0.00 MB
+  freqs_rom.npy                                     0.02 MB
+  frf_branch_tuned_EO0_EO0_F0.npz                   0.01 MB
+  frf_branch_tuned_EO12_EO12_F0.npz                 0.01 MB
+  frf_branch_tuned_EO18_EO18_F0.npz                 0.01 MB
+  frf_branch_tuned_EO1_EO1_F0.npz                   0.01 MB
+  frf_branch_tuned_EO1_EO1_F1.npz                   0.02 MB
+  frf_branch_tuned_EO1_EO1_F10.npz                  0.01 MB
+  frf_branch_tuned_EO1_EO1_F100.npz                 0.01 MB
+  frf_branch_tuned_EO1_EO1_F1000.npz                0.00 MB
+  frf_branch_tuned_EO1_EO1_F15.npz                  0.01 MB
+  frf_branch_tuned_EO1_EO1_F1500.npz                0.00 MB
+  frf_branch_tuned_EO1_EO1_F2.npz                   0.01 MB
+  frf_branch_tuned_EO1_EO1_F20.npz                  0.01 MB
+  frf_branch_tuned_EO1_EO1_F2000.npz                0.00 MB
+  frf_branch_tuned_EO1_EO1_F250.npz                 0.00 MB
+  frf_branch_tuned_EO1_EO1_F35.npz                  0.01 MB
+  frf_branch_tuned_EO1_EO1_F5.npz                   0.01 MB
+  frf_branch_tuned_EO1_EO1_F50.npz                  0.01 MB
+  frf_branch_tuned_EO1_EO1_F500.npz                 0.00 MB
+  frf_branch_tuned_EO1_EO1_F750.npz                 0.00 MB
+  frf_branch_tuned_EO2_EO2_F0.npz                   0.01 MB
+  frf_branch_tuned_EO2_EO2_F1.npz                   0.01 MB
+  frf_branch_tuned_EO2_EO2_F10.npz                  0.01 MB
+  frf_branch_tuned_EO2_EO2_F100.npz                 0.01 MB
+  frf_branch_tuned_EO2_EO2_F1000.npz                0.00 MB
+  frf_branch_tuned_EO2_EO2_F15.npz                  0.01 MB
+  frf_branch_tuned_EO2_EO2_F1500.npz                0.00 MB
+  frf_branch_tuned_EO2_EO2_F2.npz                   0.01 MB
+  frf_branch_tuned_EO2_EO2_F20.npz                  0.01 MB
+  frf_branch_tuned_EO2_EO2_F2000.npz                0.00 MB
+  frf_branch_tuned_EO2_EO2_F250.npz                 0.01 MB
+  frf_branch_tuned_EO2_EO2_F35.npz                  0.01 MB
+  frf_branch_tuned_EO2_EO2_F5.npz                   0.01 MB
+  frf_branch_tuned_EO2_EO2_F50.npz                  0.01 MB
+  frf_branch_tuned_EO2_EO2_F500.npz                 0.00 MB
+  frf_branch_tuned_EO2_EO2_F750.npz                 0.00 MB
+  frf_branch_tuned_EO3_EO3_F0.npz                   0.01 MB
+  frf_branch_tuned_EO3_EO3_F1.npz                   0.02 MB
+  frf_branch_tuned_EO3_EO3_F10.npz                  0.01 MB
+  frf_branch_tuned_EO3_EO3_F100.npz                 0.00 MB
+  frf_branch_tuned_EO3_EO3_F1000.npz                0.00 MB
+  frf_branch_tuned_EO3_EO3_F15.npz                  0.01 MB
+  frf_branch_tuned_EO3_EO3_F1500.npz                0.00 MB
+  frf_branch_tuned_EO3_EO3_F2.npz                   0.01 MB
+  frf_branch_tuned_EO3_EO3_F20.npz                  0.01 MB
+  frf_branch_tuned_EO3_EO3_F2000.npz                0.00 MB
+  frf_branch_tuned_EO3_EO3_F250.npz                 0.00 MB
+  frf_branch_tuned_EO3_EO3_F35.npz                  0.01 MB
+  frf_branch_tuned_EO3_EO3_F5.npz                   0.01 MB
+  frf_branch_tuned_EO3_EO3_F50.npz                  0.01 MB
+  frf_branch_tuned_EO3_EO3_F500.npz                 0.00 MB
+  frf_branch_tuned_EO3_EO3_F750.npz                 0.00 MB
+  frf_branch_tuned_EO4_EO4_F0.npz                   0.01 MB
+  frf_branch_tuned_EO4_EO4_F1.npz                   0.01 MB
+  frf_branch_tuned_EO4_EO4_F10.npz                  0.01 MB
+  frf_branch_tuned_EO4_EO4_F100.npz                 0.01 MB
+  frf_branch_tuned_EO4_EO4_F1000.npz                0.00 MB
+  frf_branch_tuned_EO4_EO4_F15.npz                  0.01 MB
+  frf_branch_tuned_EO4_EO4_F1500.npz                0.00 MB
+  frf_branch_tuned_EO4_EO4_F2.npz                   0.01 MB
+  frf_branch_tuned_EO4_EO4_F20.npz                  0.01 MB
+  frf_branch_tuned_EO4_EO4_F2000.npz                0.00 MB
+  frf_branch_tuned_EO4_EO4_F250.npz                 0.00 MB
+  frf_branch_tuned_EO4_EO4_F35.npz                  0.01 MB
+  frf_branch_tuned_EO4_EO4_F5.npz                   0.01 MB
+  frf_branch_tuned_EO4_EO4_F50.npz                  0.01 MB
+  frf_branch_tuned_EO4_EO4_F500.npz                 0.00 MB
+  frf_branch_tuned_EO4_EO4_F750.npz                 0.00 MB
+  frf_branch_tuned_EO6_EO6_F0.npz                   0.01 MB
+  frf_branch_tuned_EO6_EO6_F1.npz                   0.01 MB
+  frf_branch_tuned_EO6_EO6_F10.npz                  0.01 MB
+  frf_branch_tuned_EO6_EO6_F100.npz                 0.01 MB
+  frf_branch_tuned_EO6_EO6_F1000.npz                0.00 MB
+  frf_branch_tuned_EO6_EO6_F15.npz                  0.01 MB
+  frf_branch_tuned_EO6_EO6_F1500.npz                0.00 MB
+  frf_branch_tuned_EO6_EO6_F2.npz                   0.01 MB
+  frf_branch_tuned_EO6_EO6_F20.npz                  0.01 MB
+  frf_branch_tuned_EO6_EO6_F2000.npz                0.00 MB
+  frf_branch_tuned_EO6_EO6_F250.npz                 0.00 MB
+  frf_branch_tuned_EO6_EO6_F35.npz                  0.01 MB
+  frf_branch_tuned_EO6_EO6_F5.npz                   0.01 MB
+  frf_branch_tuned_EO6_EO6_F50.npz                  0.01 MB
+  frf_branch_tuned_EO6_EO6_F500.npz                 0.00 MB
+  frf_branch_tuned_EO6_EO6_F750.npz                 0.00 MB
+  frf_branch_tuned_EO8_EO8_F0.npz                   0.01 MB
+  frf_mode35.png                                    0.18 MB
+  frf_results_mode35.npz                            0.05 MB
+  inspection_summary.json                           0.02 MB
+  master_dofs.npy                                   0.02 MB
+  mode_node_ids.npy                                 0.10 MB
+  nl_mistuning_interaction.png                      0.49 MB
+  node_coordinates.npy                              0.62 MB
+  node_ids.npy                                      0.10 MB
+  ns_blade_coords.npy                               0.01 MB
+  ns_blade_nodes.npy                                0.00 MB
+  ns_fixed_coords.npy                               0.01 MB
+  ns_fixed_nodes.npy                                0.00 MB
+  per_blade_K_sec.npy                               0.72 MB
+  per_blade_M_sec.npy                               0.72 MB
+  per_mode_nonlinearity.json                        0.01 MB
+  per_mode_nonlinearity.png                         0.13 MB
+  physical_D_v80.npz                             2918.25 MB
+  physical_cubic_diffs_v62.npz                   1943.34 MB
+  physical_cubic_diffs_v71.npz                   1943.30 MB
+  physical_tangent_diffs_v62.npz                 1928.51 MB
+  physical_tangent_diffs_v71.npz                 1928.51 MB
+  rpinn_backbone_vs_hbm.png                         0.07 MB
+  rpinn_ckpt_best.pt                               35.49 MB
+  rpinn_dataset.npz                                48.66 MB
+  rpinn_dataset_FORCED.npz                         14.91 MB
+  rpinn_dataset_FORCED_meta.json                    0.00 MB
+  rpinn_dataset_meta.json                           0.00 MB
+  rpinn_dataset_overridden.npz                     17.70 MB
+  rpinn_dataset_overridden_meta.json                0.14 MB
+  rpinn_loss_history.json                           0.74 MB
+  rpinn_loss_history.png                            0.11 MB
+  secondary_bundle.npz                              0.64 MB
+  slave_dofs.npy                                    0.59 MB
+  step35_diagnostic.json                            0.11 MB
+  step35_recommendations.md                         0.01 MB
+  step4_backbone.json                               0.00 MB
+  step4_backbone.npz                                0.00 MB
+  step4_backbone.png                                0.24 MB
+  step4_backbone_tuned.npz                          0.05 MB
+  step4_blade_max.npz                               0.17 MB
+  step4_calib_traj_cfg0_baseline.csv                0.01 MB
+  step4_calib_traj_cfg0_v8_3_baseline.csv           0.01 MB
+  step4_calib_traj_cfg1_looser_tol.csv              0.13 MB
+  step4_calib_traj_cfg1_smaller_ds.csv              0.13 MB
+  step4_calib_traj_cfg2_dense.csv                   0.26 MB
+  step4_calib_traj_cfg2_small_ds_fast_grow.csv      0.26 MB
+  step4_calib_traj_cfg3_mp.csv                      0.01 MB
+  step4_calib_traj_cfg3_very_loose.csv              0.26 MB
+  step4_calib_traj_cfg4_moore_penrose.csv           0.26 MB
+  step4_calib_traj_cfg4_secant.csv                  0.01 MB
+  step4_calib_traj_cfg5_belt_braces.csv             0.26 MB
+  step4_calib_traj_cfg5_mp_secant.csv               0.26 MB
+  step4_calib_traj_cfg6_mp_secant_floor.csv         0.13 MB
+  step4_calib_traj_cfg7_max_iter.csv                0.13 MB
+  step4_debug_plots.png                             0.55 MB
+  step4_deepdive.png                                0.13 MB
+  step4_deepdive_report.json                        0.15 MB
+  step4_diag_bifurcation.png                        0.17 MB
+  step4_diag_duffing_overlay.png                    0.12 MB
+  step4_diag_modal_participation.png                0.19 MB
+  step4_diagnose.json                               0.48 MB
+  step4_diagnose_report.md                          0.00 MB
+  step4_frf_master.npz                              0.51 MB
+  step4_inspection.json                             0.03 MB
+  step4_linear_data.npz                           618.67 MB
+  step4_manifest.json                               0.00 MB
+  step4_nonlinear_data.npz                        850.82 MB
+  step4_patterns.npz                                0.11 MB
+  step4_per_blade_sec.npz                           0.06 MB
+  step4_preflight.json                              0.01 MB
+  step4_run_metadata.json                           0.01 MB
+  step4_sanity.json                                 0.00 MB
+  step4_sanity_gate.json                            0.00 MB
+  step4_statistics.json                             0.06 MB
+  step4_validation.json                             0.00 MB
+  step4_validation.png                              0.30 MB
+  step4_verification.md                             0.01 MB
+  step4_verification_report.json                    0.05 MB
+  step5_corrected_results.npz                      26.51 MB
+  tip_proj_B.npy                                    0.01 MB
+  training_data.npz                                 3.73 MB
+  training_history.json                             0.08 MB
+  twe_projection_cache.npz                          0.00 MB
+  validate_step4_report.json                        0.00 MB
+  validate_step4_v5_report.json                     0.00 MB
+  validate_step4_v6_report.json                     0.00 MB
+  validate_step4_v7_report.json                     0.00 MB
+  verify_report.json                                0.02 MB
+  verify_report_v2.json                             0.03 MB
+  verify_report_v3.json                             0.03 MB
+
+NEXT: python step2_v6.py
+
+Process finished with exit code 0

@@ -1,0 +1,12 @@
+[02:27:08] ======================================================================
+[02:27:08] PER-BLADE SENSITIVITY ROOT-CAUSE TEST
+[02:27:08] ======================================================================
+[02:27:09] T_f2s: (75807, 50), blade0 nodes: 329
+[02:27:41] MAPDL 25.2 launched.
+[02:29:06]   baseline K/M extracted in 21.6s
+[02:29:09]   reassigned 260 elements to perturbed material 1001
+[02:29:29]   perturbed K/M extracted in 18.5s
+[02:29:29]   same-session sanity: 1842 / 75807 diagonal DOFs changed (expect a small number, localized to blade 0's own DOFs -- not thousands)
+[02:29:29] FD dK_b_sec (blade 0, same-session): ||diag||=4.5844e+12  ||off-diag||=1.2654e+13  ratio off/diag=2.7602
+[02:29:29] mode-35 FD diagonal dK_b_sec[35,35]=7.3403e+04
+[02:29:35] MAPDL closed.

@@ -1,0 +1,472 @@
+{
+  "matrices_pd": {
+    "name": "matrices_pd",
+    "passed": true,
+    "K_min_eig": 15855360.31956772,
+    "C_min_eig": 15.927515974724583,
+    "M_min_eig": 1.0,
+    "threshold": "all min eigs > 0",
+    "runtime_s": 0.002
+  },
+  "k3_slope": {
+    "name": "k3_slope",
+    "passed": true,
+    "bad_from_step3_json": [],
+    "live_check": {
+      "0": 2.999999999999997,
+      "25": 2.999999999999998,
+      "49": 2.999999999999997
+    },
+    "tol": 0.15,
+    "threshold_src": "Step 3 CONFIG['slope_tolerance'] = 0.15",
+    "runtime_s": 0.004
+  },
+  "tuned_linear_resonance": {
+    "name": "tuned_linear_resonance",
+    "passed": true,
+    "per_mode": [
+      {
+        "mode": 35,
+        "EO": 8,
+        "f_lin": 636.4313545554196,
+        "f_peak": 636.4313545554196,
+        "rel_f_err": 0.0,
+        "Q_peak": 2.437823368956274e-07,
+        "Q_theory": 2.4378233689564627e-07,
+        "rel_Q_err": 7.730864883978707e-14,
+        "passed": true
+      },
+      {
+        "mode": 34,
+        "EO": 5,
+        "f_lin": 636.2560714092874,
+        "f_peak": 636.2560714092874,
+        "rel_f_err": 0.0,
+        "Q_peak": 2.895999749225772e-07,
+        "Q_theory": 2.8959997492258316e-07,
+        "rel_Q_err": 2.0656666809389986e-14,
+        "passed": true
+      },
+      {
+        "mode": 32,
+        "EO": 9,
+        "f_lin": 636.0860321273886,
+        "f_peak": 636.0860321273886,
+        "rel_f_err": 0.0,
+        "Q_peak": 3.507922028752518e-07,
+        "Q_theory": 3.5079220287527914e-07,
+        "rel_Q_err": 7.787177800717372e-14,
+        "passed": true
+      }
+    ],
+    "thresholds": {
+      "rel_f": 0.012589284411427449,
+      "rel_Q": 0.012628938276506468,
+      "rel_f_src": "2\u00d7 max ROM error = 2 \u00d7 0.6295% from Step 2 eigenvalue validation",
+      "rel_Q_src": "\u221a(freq\u00b2 + damp\u00b2) \u2014 propagated from source bounds"
+    },
+    "runtime_s": 0.072
+  },
+  "tuned_nl_backbone": {
+    "name": "tuned_nl_backbone",
+    "passed": true,
+    "per_mode": [
+      {
+        "mode": 35,
+        "passed": true,
+        "u_over_t_probes": [
+          5e-05,
+          0.0002,
+          0.0006,
+          0.0011,
+          0.002
+        ],
+        "df_pct": [
+          0.00020044157008033782,
+          0.003893983004350745,
+          0.07473606881281,
+          0.36628236702596445,
+          1.4066437851452012
+        ],
+        "step3_max_df": 0.9604807419475478,
+        "step3_replay": [
+          {
+            "u_over_t": 2.39425218041093e-06,
+            "df_step3": 3.7452758625149455e-07,
+            "df_live": 3.7452758625149455e-07,
+            "ratio": NaN
+          },
+          {
+            "u_over_t": 1.1971260902054651e-05,
+            "df_step3": 1.1260271357806866e-05,
+            "df_live": 1.1260271357806866e-05,
+            "ratio": NaN
+          },
+          {
+            "u_over_t": 2.3942521804109303e-05,
+            "df_step3": 4.539077765072523e-05,
+            "df_live": 4.539077765072523e-05,
+            "ratio": NaN
+          },
+          {
+            "u_over_t": 0.0001197126090205465,
+            "df_step3": 0.001227428223639453,
+            "df_live": 0.001227428223639453,
+            "ratio": 1.0
+          },
+          {
+            "u_over_t": 0.000239425218041093,
+            "df_step3": 0.0060252544632410955,
+            "df_live": 0.0060252544632410955,
+            "ratio": 1.0
+          },
+          {
+            "u_over_t": 0.000478850436082186,
+            "df_step3": 0.0393173575842095,
+            "df_live": 0.0393173575842095,
+            "ratio": 1.0
+          },
+          {
+            "u_over_t": 0.000718275654123279,
+            "df_step3": 0.12301503308262801,
+            "df_live": 0.12301503308262801,
+            "ratio": 1.0
+          },
+          {
+            "u_over_t": 0.0011971260902054652,
+            "df_step3": 0.44803527217368366,
+            "df_live": 0.44803527217368366,
+            "ratio": 1.0
+          },
+          {
+            "u_over_t": 0.0016759765262876509,
+            "df_step3": 0.9604807419475478,
+            "df_live": 0.9604807419475478,
+            "ratio": 1.0
+          }
+        ],
+        "max_dev_from_step3": 0.0,
+        "tol_rel": 0.05,
+        "consistent_with_step3": true
+      },
+      {
+        "mode": 34,
+        "passed": true,
+        "u_over_t_probes": [
+          5e-05,
+          0.0002,
+          0.0006,
+          0.0011,
+          0.002
+        ],
+        "df_pct": [
+          0.00019524142357193393,
+          0.00575926328286341,
+          0.027531741778147382,
+          0.06135986279607765,
+          0.3435221985630206
+        ],
+        "step3_max_df": 0.14017584152941326,
+        "step3_replay": [
+          {
+            "u_over_t": 2.022859805758344e-06,
+            "df_step3": 2.606440423574294e-07,
+            "df_live": 2.606440959617137e-07,
+            "ratio": NaN
+          },
+          {
+            "u_over_t": 1.0114299028791722e-05,
+            "df_step3": 7.505023485215227e-06,
+            "df_live": 7.505023485215227e-06,
+            "ratio": NaN
+          },
+          {
+            "u_over_t": 2.0228598057583444e-05,
+            "df_step3": 3.0369149280328154e-05,
+            "df_live": 3.0369149280328154e-05,
+            "ratio": NaN
+          },
+          {
+            "u_over_t": 0.00010114299028791721,
+            "df_step3": 0.0009430204714891598,
+            "df_live": 0.0009430204714891598,
+            "ratio": NaN
+          },
+          {
+            "u_over_t": 0.00020228598057583442,
+            "df_step3": 0.0059523063784419775,
+            "df_live": 0.0059523063784419775,
+            "ratio": 1.0
+          },
+          {
+            "u_over_t": 0.00040457196115166883,
+            "df_step3": 0.026811713616947903,
+            "df_live": 0.026811713616947903,
+            "ratio": 1.0
+          },
+          {
+            "u_over_t": 0.0006068579417275032,
+            "df_step3": 0.027550114453371136,
+            "df_live": 0.027550114453371136,
+            "ratio": 1.0
+          },
+          {
+            "u_over_t": 0.0010114299028791721,
+            "df_step3": 0.043661249478584324,
+            "df_live": 0.043661249478584324,
+            "ratio": 1.0
+          },
+          {
+            "u_over_t": 0.001416001864030841,
+            "df_step3": 0.14017584152941326,
+            "df_live": 0.14017584152941326,
+            "ratio": 1.0
+          }
+        ],
+        "max_dev_from_step3": 0.0,
+        "tol_rel": 0.05,
+        "consistent_with_step3": true
+      },
+      {
+        "mode": 32,
+        "passed": true,
+        "u_over_t_probes": [
+          5e-05,
+          0.0002,
+          0.0006,
+          0.0011,
+          0.002
+        ],
+        "df_pct": [
+          0.00012616118564980598,
+          0.0033415179925146226,
+          0.018870382103768138,
+          0.07789976445350733,
+          0.3073356175364121
+        ],
+        "step3_max_df": 0.0900577206868287,
+        "step3_replay": [
+          {
+            "u_over_t": 1.686198298722754e-06,
+            "df_step3": 5.617475612961706e-08,
+            "df_live": 5.617475612961706e-08,
+            "ratio": NaN
+          },
+          {
+            "u_over_t": 8.430991493613771e-06,
+            "df_step3": 3.3076407777991865e-06,
+            "df_live": 3.3076410637651277e-06,
+            "ratio": NaN
+          },
+          {
+            "u_over_t": 1.6861982987227542e-05,
+            "df_step3": 1.3539340483174319e-05,
+            "df_live": 1.3539339821878082e-05,
+            "ratio": NaN
+          },
+          {
+            "u_over_t": 8.430991493613771e-05,
+            "df_step3": 0.00039627523032270597,
+            "df_live": 0.00039627523032270597,
+            "ratio": NaN
+          },
+          {
+            "u_over_t": 0.00016861982987227542,
+            "df_step3": 0.002157523113168046,
+            "df_live": 0.002157523113168046,
+            "ratio": 1.0
+          },
+          {
+            "u_over_t": 0.00033723965974455085,
+            "df_step3": 0.011219967128494861,
+            "df_live": 0.011219967128494861,
+            "ratio": 1.0
+          },
+          {
+            "u_over_t": 0.0005058594896168261,
+            "df_step3": 0.013480112850517166,
+            "df_live": 0.013480112850517166,
+            "ratio": 1.0
+          },
+          {
+            "u_over_t": 0.0008430991493613769,
+            "df_step3": 0.04259215517505848,
+            "df_live": 0.04259215517505848,
+            "ratio": 1.0
+          },
+          {
+            "u_over_t": 0.0011803388091059278,
+            "df_step3": 0.0900577206868287,
+            "df_live": 0.0900577206868287,
+            "ratio": 1.0
+          }
+        ],
+        "max_dev_from_step3": 0.0,
+        "tol_rel": 0.05,
+        "consistent_with_step3": true
+      }
+    ],
+    "u_over_t_envelope": 0.026546785104558636,
+    "df_pct_upper": 1.4407211129213218,
+    "tol_rel_step3_replay": 0.05,
+    "threshold_src": "1.5\u00d7 observed backbone max (0.96%) across Step 3 modes",
+    "runtime_s": 0.04
+  },
+  "energy_localization": {
+    "name": "energy_localization",
+    "passed": true,
+    "per_mode": [
+      {
+        "mode": 35,
+        "EO": 8,
+        "is_peak_mode": false,
+        "peak_mode_found": 31,
+        "target_amp_ratio": 0.5932884321153776,
+        "winner_rel_df": 0.0005993416499772914,
+        "winner_in_band": true,
+        "target_mode_fraction": 0.06346166305699746,
+        "passed": true
+      },
+      {
+        "mode": 34,
+        "EO": 5,
+        "is_peak_mode": false,
+        "peak_mode_found": 29,
+        "target_amp_ratio": 0.9780354275850548,
+        "winner_rel_df": 0.0004179526358356063,
+        "winner_in_band": true,
+        "target_mode_fraction": 0.08443306789801427,
+        "passed": true
+      },
+      {
+        "mode": 32,
+        "EO": 9,
+        "is_peak_mode": false,
+        "peak_mode_found": 28,
+        "target_amp_ratio": 0.9192145560242507,
+        "winner_rel_df": 0.00019684798733212797,
+        "winner_in_band": true,
+        "target_mode_fraction": 0.1169108234561759,
+        "passed": true
+      }
+    ],
+    "criterion": "target is the global peak, OR target has \u2265 50 % of peak amplitude AND the winner is within \u00b10.5 % of the target frequency",
+    "threshold_src": "in-band target dominance \u2014 allows near-degenerate cluster-mode wins",
+    "runtime_s": 0.024
+  },
+  "mistuning_stats": {
+    "name": "mistuning_stats",
+    "passed": true,
+    "per_subset": [
+      {
+        "label": "lo_iid",
+        "sigma": 0.005,
+        "ell": 0,
+        "count": 25,
+        "emp_std": 0.004855866584626447,
+        "emp_mean": 0.0001256148688948981,
+        "rel_std_err": 0.028826683074710535,
+        "n_eff": 900.0,
+        "mean_bound": 0.0005,
+        "passed": true
+      },
+      {
+        "label": "lo_corr",
+        "sigma": 0.005,
+        "ell": 3,
+        "count": 25,
+        "emp_std": 0.004993322577971166,
+        "emp_mean": 0.0006376716473132989,
+        "rel_std_err": 0.0013354844057667653,
+        "n_eff": 300.0,
+        "mean_bound": 0.0008660254037844385,
+        "passed": true
+      },
+      {
+        "label": "med_iid",
+        "sigma": 0.015,
+        "ell": 0,
+        "count": 40,
+        "emp_std": 0.015146543434091646,
+        "emp_mean": 0.0004540503792059373,
+        "rel_std_err": 0.009769562272776469,
+        "n_eff": 1440.0,
+        "mean_bound": 0.0011858541225631422,
+        "passed": true
+      },
+      {
+        "label": "med_corr",
+        "sigma": 0.015,
+        "ell": 3,
+        "count": 40,
+        "emp_std": 0.014674687825945066,
+        "emp_mean": -0.00050919827719634,
+        "rel_std_err": 0.021687478270328877,
+        "n_eff": 480.0,
+        "mean_bound": 0.002053959590644373,
+        "passed": true
+      },
+      {
+        "label": "med_long",
+        "sigma": 0.015,
+        "ell": 9,
+        "count": 25,
+        "emp_std": 0.013412465204796725,
+        "emp_mean": -0.001721146346864632,
+        "rel_std_err": 0.10583565301355165,
+        "n_eff": 100.0,
+        "mean_bound": 0.0045,
+        "passed": true
+      },
+      {
+        "label": "hi_iid",
+        "sigma": 0.03,
+        "ell": 0,
+        "count": 25,
+        "emp_std": 0.0306594684974552,
+        "emp_mean": -0.000707397294206321,
+        "rel_std_err": 0.02198228324850673,
+        "n_eff": 900.0,
+        "mean_bound": 0.003,
+        "passed": true
+      },
+      {
+        "label": "hi_corr",
+        "sigma": 0.03,
+        "ell": 3,
+        "count": 20,
+        "emp_std": 0.027177595338115042,
+        "emp_mean": -0.0006271259073033975,
+        "rel_std_err": 0.09408015539616524,
+        "n_eff": 240.0,
+        "mean_bound": 0.005809475019311125,
+        "passed": true
+      }
+    ],
+    "rel_tol": 0.3535533905932738,
+    "threshold_src": "3\u03c3 CLT bound with N=36 blades per pattern; mean bound uses N_eff = count\u00b7n_blades/max(\u2113,1)",
+    "runtime_s": 0.0
+  },
+  "sensitivity_symmetry": {
+    "name": "sensitivity_symmetry",
+    "passed": true,
+    "max_asy_K": 0.0,
+    "max_asy_M": 0.0,
+    "tol": 1e-10,
+    "threshold_src": "tight floating-point limit",
+    "runtime_s": 0.002
+  },
+  "cluster_spread": {
+    "name": "cluster_spread",
+    "passed": true,
+    "sigma_geom": 0.015,
+    "n_patterns_averaged": 11,
+    "empirical_std_over_mean": 0.006819261871658719,
+    "empirical_pk2pk_over_mean": 0.030330186007240124,
+    "lower_bound": 0.000625,
+    "upper_bound": 0.0225,
+    "threshold_src": "std(f_cluster)/f\u0304 must lie in [\u03c3/(4\u221aN_B), 1.5\u00b7\u03c3] \u2014 bounded by ND-wave averaging (low) and full localization (high)",
+    "runtime_s": 0.005
+  },
+  "ALL_PASSED": true
+}

@@ -1,0 +1,379 @@
+C:\Users\Ronin\anaconda3\python.exe "C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\Step4.py"
+
+  Pipeline plan: preflight → batch → validate → calibrate → manifest
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STAGE preflight   (1/5)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+============================================================================
+  STEP 4 PREFLIGHT — SANITY SUITE + PREVIEW + APPROVAL GATE
+============================================================================
+
+============================================================================
+  LOADING STEP 1-3 DATA
+============================================================================
+
+── Step 1: K_full, M_full, DOF mapping, blade node maps ──
+  K_full: (75807, 75807), nnz=5,241,711
+  M_full: (75807, 75807), nnz=1,747,515
+  dof_mapping: (75807, 2)  (equation -> node, dof_index)
+  blade_nodes per blade:   min/mean/max = 329/329/329
+  bladetip per blade:      min/mean/max = 21/21/21
+  blade thickness (mean): 26.37 mm
+
+── Step 2: K_sec, M_sec, C_sec, T_full2sec, Phi_sec, freqs_sec ──
+  K_sec (50, 50), M_sec (50, 50), C_sec (50, 50)
+  T_f2s (75807, 50), Phi_sec (2318, 50)
+  freqs_sec: 633.74 … 2858.75 Hz
+  ζ = 0.002, β_mis = 1.0019e-06
+  blade-tip EQ-numbers per blade: 63 (uniform: True)
+
+── Step 3: K3_sec, K3_idx, backbone_validation.json ──
+  K3_sec: (50, 50, 50)
+  K3_idx (non-zero dirs): 50
+  Backbone: 36 modes recorded, u/t_max = 2.65%
+  master_dofs: 2268 (Step 1 reports 2268 for 36×63)
+  tip_scale[mode 35-ish]: min=0.8727, max=5.7740, mean=3.0304
+  T_col_L2 / tip_scale ratio: min=14.84, max=97.95  (expected ≫ 1)
+  ✓ data-consistency checks passed
+
+============================================================================
+  DERIVING DATA-DRIVEN VALIDATION THRESHOLDS
+============================================================================
+  freq_accuracy_rel   = 1.2589%  [2× max ROM error = 2 × 0.6295% from Step 2 eigenvalue validation]
+  damping_ratio_rel   = 0.1000%  [10× max deviation of modal ζ from target (observed 0.00%)]
+  Qpeak_rel           = 1.2629%  [√(freq² + damp²) — propagated from source bounds]
+  u/t envelope        = 2.6545%  [Step 3 backbone_validation.json]
+  K3 slope tol        = ±0.15  [Step 3 CONFIG['slope_tolerance'] = 0.15]
+  Δf/f upper bound    = 4.88%  [1.5× observed backbone max (3.25%) across Step 3 modes]
+  HBM |R| abs tol     = 8.879e-01  [rel_tol × mean(K_sec_diag) = 1e-08 × 8.879e+07]
+  mistuning σ band    = ±35.36%  [3σ CLT bound with N=36 blades per pattern]
+  cluster spread tol  = ±30%  [Wei & Pierre theory ±20 % empirical]
+  HBM harm conv       = 2.00%  [2% literature consensus for cubic NL]
+
+============================================================================
+  MODE EFFICIENCY (K3 HARDENING PER AMP²)
+============================================================================
+  mode-ranking source: 'step3_max_df' (Step 3 backbone_validation.json max_df_pct_in_range)
+  Top-3 candidates (in selection order):
+    rank  1: mode 35 f=636.431 Hz step3_max_df=3.2537%  ←
+    rank  2: mode 34 f=636.256 Hz step3_max_df=0.1828%  ←
+    rank  3: mode 32 f=636.086 Hz step3_max_df=0.1107%  ←
+    rank  4: mode  0 f=633.736 Hz step3_max_df=0.0797%
+    rank  5: mode  4 f=634.472 Hz step3_max_df=0.0628%
+
+  Selected top-3 modes (step3_max_df):
+    mode  35  f=636.431 Hz  step3_max_df=3.2537%  η_live=1.1624e+04
+    mode  34  f=636.256 Hz  step3_max_df=0.1828%  η_live=5.6898e+02
+    mode  32  f=636.086 Hz  step3_max_df=0.1107%  η_live=7.7814e+02
+
+============================================================================
+  ENGINE-ORDER SELECTION (ND FROM CYCLIC-FOURIER)
+============================================================================
+  mode  35  f=636.431 Hz  →  ND = EO = 8
+  mode  34  f=636.256 Hz  →  ND = EO = 5
+  mode  32  f=636.086 Hz  →  ND = EO = 9
+
+============================================================================
+  PER-BLADE GEOMETRIC MISTUNING SENSITIVITIES (ΔK_b, ΔM_b IN SECONDARY BASIS)
+============================================================================
+  sensitivity build: 0.02 s  (energy-fraction model, scales K=3·t³, M=1·t)
+  Σ_b diag(ΔK_b_sec) vs 3·diag(K_sec):  rel error = 2.266e-16
+  Σ_b diag(ΔM_b_sec) vs 1·diag(M_sec):  rel error = 2.275e-16
+  Energy-fraction stats:  a.max per mode ∈ [0.030, 0.844],  mean a (should ≈ 0.028) = 0.028
+  blade  0  a-max over modes = 0.252  ‖ΔK_b_sec‖=8.281e+07  ‖ΔM_b_sec‖=3.523e-01
+  blade 18  a-max over modes = 0.402  ‖ΔK_b_sec‖=9.029e+07  ‖ΔM_b_sec‖=4.598e-01
+  blade 35  a-max over modes = 0.655  ‖ΔK_b_sec‖=1.106e+08  ‖ΔM_b_sec‖=6.723e-01
+
+============================================================================
+  SAMPLE MISTUNING PATTERNS (geometric, circular GP)
+============================================================================
+  lo_iid      N= 25  σ=0.005  ℓ=0  →  emp σ=0.0049, emp μ=+1.2561e-04
+  lo_corr     N= 25  σ=0.005  ℓ=3  →  emp σ=0.0050, emp μ=+6.3767e-04
+  med_iid     N= 40  σ=0.015  ℓ=0  →  emp σ=0.0151, emp μ=+4.5405e-04
+  med_corr    N= 40  σ=0.015  ℓ=3  →  emp σ=0.0147, emp μ=-5.0920e-04
+  med_long    N= 25  σ=0.015  ℓ=9  →  emp σ=0.0134, emp μ=-1.7211e-03
+  hi_iid      N= 25  σ=0.030  ℓ=0  →  emp σ=0.0307, emp μ=-7.0740e-04
+  hi_corr     N= 20  σ=0.030  ℓ=3  →  emp σ=0.0272, emp μ=-6.2713e-04
+
+============================================================================
+  FORCE CALIBRATION (PER MODE × EO × LEVEL)
+============================================================================
+  v9.6 stratified log-jittering enabled — band edges (u/t):
+    F0: [3.5355e-05, 7.0711e-05]   nominal=5.0000e-05   (ratio hi/lo = 2.00)
+    F1: [7.0711e-05, 1.4142e-04]   nominal=1.0000e-04   (ratio hi/lo = 2.00)
+    F2: [1.4142e-04, 2.8284e-04]   nominal=2.0000e-04   (ratio hi/lo = 2.00)
+    F3: [2.8284e-04, 4.8990e-04]   nominal=4.0000e-04   (ratio hi/lo = 1.73)
+    F4: [4.8990e-04, 6.9282e-04]   nominal=6.0000e-04   (ratio hi/lo = 1.41)
+    F5: [6.9282e-04, 9.3808e-04]   nominal=8.0000e-04   (ratio hi/lo = 1.35)
+    F6: [9.3808e-04, 1.2410e-03]   nominal=1.1000e-03   (ratio hi/lo = 1.32)
+    F7: [1.2410e-03, 1.5427e-03]   nominal=1.4000e-03   (ratio hi/lo = 1.24)
+    F8: [1.5427e-03, 1.8439e-03]   nominal=1.7000e-03   (ratio hi/lo = 1.20)
+    F9: [1.8439e-03, 2.1693e-03]   nominal=2.0000e-03   (ratio hi/lo = 1.18)
+  mode 35 EO 8  α(nominal) = [1.904e-03, 3.807e-03, 7.615e-03, 1.523e-02, 2.284e-02, 3.046e-02, 4.188e-02, 5.330e-02, 6.472e-02, 7.615e-02]
+  mode 34 EO 5  α(nominal) = [2.064e-03, 4.129e-03, 8.258e-03, 1.652e-02, 2.477e-02, 3.303e-02, 4.542e-02, 5.780e-02, 7.019e-02, 8.258e-02]
+  mode 32 EO 9  α(nominal) = [1.897e-03, 3.793e-03, 7.587e-03, 1.517e-02, 2.276e-02, 3.035e-02, 4.173e-02, 5.311e-02, 6.449e-02, 7.587e-02]
+
+============================================================================
+  RUNNING PREFLIGHT SANITY SUITE (§8)
+============================================================================
+  ✓  #1 matrices_pd                   (0.0s)
+  ✓  #2 k3_slope                      (0.0s)
+  ✓  #3 tuned_linear_resonance        (0.1s)
+  ✓  #4 tuned_nl_backbone             (0.0s)
+  ✓  #5 energy_localization           (0.0s)
+  ✓  #6 mistuning_stats               (0.0s)
+  ✓  #7 sensitivity_symmetry          (0.0s)
+  ✓  #8 cluster_spread                (0.0s)
+
+============================================================================
+  SAVING CONFIG + ASSETS FOR BATCH
+============================================================================
+  Config + thresholds + sanity saved to F:\Ansys PINN\ROM_data\step4
+
+============================================================================
+  GENERATING PREVIEW PLOTS (§10) — P1–P6
+============================================================================
+  preview plots written to F:\Ansys PINN\ROM_data\step4
+
+============================================================================
+  PREFLIGHT COMPLETE (22.3 s)
+============================================================================
+  Sanity suite:      ALL PASSED
+  Preview plots:     F:\Ansys PINN\ROM_data\step4
+  --auto-approve: gate bypassed
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STAGE batch       (2/5)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+============================================================================
+  STEP 4 BATCH — R-PINN DATASET GENERATION
+============================================================================
+  Step 4 build:  v11.2   (mode selection by Step 3 max_df, strict replay)
+                 build tag: step4_v11.2_step3_replay_2026.05
+                 v11.2 fixes:
+                  • mode selection now uses Step 3's measured
+                    max_df_pct_in_range (not live η probe).  η
+                    probe gets distorted by cluster-MAC drift,
+                    inflating weak modes' rank.  Step 3's measured
+                    peak is the right metric: the modes Step 3
+                    actually saw move are the modes that will move
+                    in Step 4.  Top 3 → mode 35 (3.25%), 34 (0.18%),
+                    32 (0.11%).
+                  • sanity_4 now REPLAYS Step 3's per-mode u/t array
+                    point-by-point and compares df_live vs df_step3
+                    within 5 % rel tol.  This is apples-to-apples;
+                    no more cubic extrapolation past Step 3's data.
+                 v11.1 fix carried over: tip_scale (not L2 col norm)
+                 v11.0 carried over: 10-rung u/t ladder, 200 patterns,
+                 tiered halfwidth + asymmetric upward bracket,
+                 tiered NL grid, NL fast-path at low force.
+                 multi-strategy rescue on Newton stall: linear-FRF / zero / coarse-force / fine-force / relaxed-tol
+  ✓ Gate passed:  APPROVED.txt present
+
+============================================================================
+  LOADING PREFLIGHT ASSETS
+============================================================================
+  selected modes: [35, 34, 32]
+  selected EOs:   [8, 5, 9]
+  force levels:   ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10'] (nominal [5e-05, 0.0001, 0.0002, 0.0004, 0.0006, 0.0008, 0.0011, 0.0014, 0.0017, 0.002])
+  force bands:    F0=[3.536e-05,7.071e-05]  F1=[7.071e-05,1.414e-04]  F2=[1.414e-04,2.828e-04]  F3=[2.828e-04,4.899e-04]  F4=[4.899e-04,6.928e-04]  F5=[6.928e-04,9.381e-04]  F6=[9.381e-04,1.241e-03]  F7=[1.241e-03,1.543e-03]  F8=[1.543e-03,1.844e-03]  F9=[1.844e-03,2.169e-03]
+  jittering:      ON (stratified log-uniform per band)
+  mistuning patterns: 200
+  freq grid:      LIN 40+20=60  NL tiered (see per-level summary below)
+  NL pts/level:   L1=25  L2=25  L3=28  L4=28  L5=31  L6=37  L7=46  L8=54  L9=61  L10=65
+  halfwidth/up:   L1=±0.50%/+0.00%  L2=±0.50%/+0.00%  L3=±0.50%/+0.00%  L4=±0.50%/+0.00%  L5=±0.60%/+0.10%  L6=±0.80%/+0.40%  L7=±1.00%/+1.50%  L8=±1.30%/+2.50%  L9=±1.70%/+3.50%  L10=±2.20%/+5.00%
+  NL fast-path:   u/t < 0.0005 → linear-equivalent (closed-form, ~10× speed-up at low force)
+  NL up-only at force levels: [0, 1, 2, 3, 4, 5, 6]  (NL/Lin ≪ 1 ⇒ no hysteresis)
+
+============================================================================
+  LOADING STEP 1-3 DATA
+============================================================================
+
+── Step 1: K_full, M_full, DOF mapping, blade node maps ──
+  K_full: (75807, 75807), nnz=5,241,711
+  M_full: (75807, 75807), nnz=1,747,515
+  dof_mapping: (75807, 2)  (equation -> node, dof_index)
+  blade_nodes per blade:   min/mean/max = 329/329/329
+  bladetip per blade:      min/mean/max = 21/21/21
+  blade thickness (mean): 26.37 mm
+
+── Step 2: K_sec, M_sec, C_sec, T_full2sec, Phi_sec, freqs_sec ──
+  K_sec (50, 50), M_sec (50, 50), C_sec (50, 50)
+  T_f2s (75807, 50), Phi_sec (2318, 50)
+  freqs_sec: 633.74 … 2858.75 Hz
+  ζ = 0.002, β_mis = 1.0019e-06
+  blade-tip EQ-numbers per blade: 63 (uniform: True)
+
+── Step 3: K3_sec, K3_idx, backbone_validation.json ──
+  K3_sec: (50, 50, 50)
+  K3_idx (non-zero dirs): 50
+  Backbone: 36 modes recorded, u/t_max = 2.65%
+  master_dofs: 2268 (Step 1 reports 2268 for 36×63)
+  tip_scale[mode 35-ish]: min=0.8727, max=5.7740, mean=3.0304
+  T_col_L2 / tip_scale ratio: min=14.84, max=97.95  (expected ≫ 1)
+  ✓ data-consistency checks passed
+
+============================================================================
+  BUDGET ESTIMATE
+============================================================================
+  per_tuned_linear_samples       = 1,800
+  per_mistuned_linear_samples    = 360,000
+  per_tuned_nl_samples           = 1,740
+  per_mistuned_nl_samples        = 348,000
+  total                          = 711,540
+  n_patterns_effective           = 200
+  n_modes                        = 3
+  n_force_levels                 = 10
+  n_freq_points_lin              = 60
+  n_freq_points_nl_per_level     = [25, 25, 28, 28, 31, 37, 46, 54, 61, 65]
+  nl_dirs_per_level              = [1, 1, 1, 1, 1, 1, 1, 2, 2, 2]
+  nl_fast_path_samples_per_pattern = 318
+  nl_full_hbm_samples_per_pattern = 1,422
+  nl_fast_path_threshold         = 0.0005
+  [checkpoint] resumed at build='step4_v11.2_step3_replay_2026.05': 402 pattern entries already done
+
+============================================================================
+  STAGE 1 — STAGE1_TUNED_LINEAR
+============================================================================
+stage1 patterns: 100%|██████████| 1/1 [00:00<00:00, 16578.28it/s]
+stage2 patterns: 100%|██████████| 200/200 [00:00<00:00, 514638.53it/s]
+
+  stage 1 done  rows=1,662  converged=0  nonconv=0  (0.0 min)
+
+============================================================================
+  STAGE 2 — STAGE2_MISTUNED_LINEAR
+============================================================================
+
+  stage 2 done  rows=332,400  converged=0  nonconv=0  (0.0 min)
+
+============================================================================
+  STAGE 3 — STAGE3_TUNED_NL
+============================================================================
+
+  stage 3 done  rows=1,704  converged=0  nonconv=0  (0.0 min)
+
+============================================================================
+  STAGE 4 — STAGE4_MISTUNED_NL
+============================================================================
+
+  stage 4 done  rows=340,800  converged=0  nonconv=0  (0.0 min)
+
+============================================================================
+  BATCH COMPLETE
+============================================================================
+stage3 patterns: 100%|██████████| 1/1 [00:00<00:00, 23045.63it/s]
+stage4 patterns: 100%|██████████| 200/200 [00:00<00:00, 528582.73it/s]
+  stage1_tuned_linear                1,662 samples  (   0.0 min)
+  stage2_mistuned_linear           332,400 samples  (   0.0 min)
+  stage3_tuned_nl                    1,704 samples  (   0.0 min)
+  stage4_mistuned_nl               340,800 samples  (   0.0 min)
+  TOTAL                            676,566 samples
+
+  HDF5:        F:\Ansys PINN\ROM_data\step4\step4_rpinn_dataset.h5
+  Checkpoint:  F:\Ansys PINN\ROM_data\step4\step4_batch_checkpoint.json
+  Log:         F:\Ansys PINN\ROM_data\step4\step4_batch_log.txt
+
+  NEXT: python step4_validate.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  STAGE validate    (3/5)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+============================================================================
+  STEP 4 VALIDATE — POST-BATCH CHECKS
+============================================================================
+  HDF5:  F:\Ansys PINN\ROM_data\step4\step4_rpinn_dataset.h5
+  Loaded 20 thresholds from step4_thresholds.json
+
+============================================================================
+  LOADING STEP 1-3 DATA FOR REFERENCE
+============================================================================
+
+============================================================================
+  LOADING STEP 1-3 DATA
+============================================================================
+
+── Step 1: K_full, M_full, DOF mapping, blade node maps ──
+  K_full: (75807, 75807), nnz=5,241,711
+  M_full: (75807, 75807), nnz=1,747,515
+  dof_mapping: (75807, 2)  (equation -> node, dof_index)
+  blade_nodes per blade:   min/mean/max = 329/329/329
+  bladetip per blade:      min/mean/max = 21/21/21
+  blade thickness (mean): 26.37 mm
+
+── Step 2: K_sec, M_sec, C_sec, T_full2sec, Phi_sec, freqs_sec ──
+  K_sec (50, 50), M_sec (50, 50), C_sec (50, 50)
+  T_f2s (75807, 50), Phi_sec (2318, 50)
+  freqs_sec: 633.74 … 2858.75 Hz
+  ζ = 0.002, β_mis = 1.0019e-06
+  blade-tip EQ-numbers per blade: 63 (uniform: True)
+
+── Step 3: K3_sec, K3_idx, backbone_validation.json ──
+  K3_sec: (50, 50, 50)
+  K3_idx (non-zero dirs): 50
+  Backbone: 36 modes recorded, u/t_max = 2.65%
+  master_dofs: 2268 (Step 1 reports 2268 for 36×63)
+  tip_scale[mode 35-ish]: min=0.8727, max=5.7740, mean=3.0304
+  T_col_L2 / tip_scale ratio: min=14.84, max=97.95  (expected ≫ 1)
+  ✓ data-consistency checks passed
+
+============================================================================
+  CHECK A — convergence rate
+============================================================================
+  ✗  overall rate = 86.382%  (threshold ≥ 99.5%)  [0.3s]
+         stage3_tuned_nl              89.495%  (1,525/1,704)
+         stage4_mistuned_nl           86.366%  (294,337/340,800)
+
+============================================================================
+  CHECK B — harmonic convergence (H=3 vs H=5)
+============================================================================
+  Check B (H=5 spotcheck): 100%|██████████| 20/20 [00:01<00:00, 11.51it/s]
+  ✓  max |ΔQ|/|Q| = 1.627e-08  (tol=2.00%)  [1.8s]
+
+============================================================================
+  CHECK C — reciprocity (tuned linear)
+============================================================================
+  ✓  max reciprocity err = 0.000e+00  (tol=1e-08)  [0.0s]
+
+============================================================================
+  CHECK D — tuned consistency (δ=0)
+============================================================================
+  ✓  err_K=0.00e+00  err_M=0.00e+00  err_C=0.00e+00  Q max rel diff=0.000e+00  (tol=1.26%)
+
+============================================================================
+  CHECK E — residual force cubic slope (log-log)
+============================================================================
+      stage3_tuned_nl               slope = +2.976  (target 3.0 ± 0.3, n=1219)
+      stage4_mistuned_nl            slope = +3.290  (target 3.0 ± 0.3, n=235469)
+  ✓  max deviation from 3.0 = 0.290  [5.9s]
+
+============================================================================
+  CHECK F — jump (hysteresis) detection
+============================================================================
+      stage3_tuned_nl               matched=534  jumps=2 (0.37 %)  max_diff=1.132e+00
+      stage4_mistuned_nl            matched=106,800  jumps=3,654 (3.42 %)  max_diff=1.891e+00
+  ✓  worst jump fraction = 3.42%  (fail above 25 %)  [5.0s]
+
+============================================================================
+  DIAGNOSTIC PLOTS
+============================================================================
+  Saved to F:\Ansys PINN\ROM_data\step4\step4_validation_plots
+
+============================================================================
+  VALIDATION COMPLETE (21.8 s)
+============================================================================
+  ✗  A_convergence_rate
+  ✓  B_harmonic_convergence
+  ✓  C_reciprocity
+  ✓  D_tuned_consistency
+  ✓  E_residual_slope3
+  ✓  F_jump_detection
+
+  Report: F:\Ansys PINN\ROM_data\step4\step4_validation_report.json
+
+  ⚠  One or more checks failed — inspect the report before training.
+
+Process finished with exit code 2

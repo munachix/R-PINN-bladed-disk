@@ -1,0 +1,29 @@
+{
+  "version": "v7.8",
+  "coordinates": "reduced secondary-basis coordinates q in R^{n_sec}",
+  "potential_expansion": "V = 1/2 K_ij q_i q_j + (1/6) Gamma_ijk q_i q_j q_k + (1/24) Lambda_ijkl q_i q_j q_k q_l + O(q^5)",
+  "full_cubic_force": "g^full_i = (1/6) Lambda_ijkl q_j q_k q_l ; reviewer form with K3_{ijkl} := (1/6) Lambda_ijkl",
+  "stored_object": "per-direction diagonal slabs K3[p]_ij = Lambda_ijpp (n_sec slabs of size n_sec x n_sec); the full n_sec^4 tensor is NEVER formed",
+  "reduced_force_contracted": "g^red_i = (1/6) sum_p q_p^2 (K3[p] q)_i",
+  "reduced_vs_full": "g^full = g^red + (1/6) sum_j sum_{k!=l} Lambda_ijkl q_j q_k q_l; EXACT for single-mode motion, omits cross-mode (k!=l) couplings",
+  "jacobian": "J3_ij = (1/6) sum_p q_p^2 K3[p]_ij + (1/3) q_j (K3[j] q)_i",
+  "factors": {
+    "cubic_force": 0.16666666666666666,
+    "jacobian_self_term": 0.3333333333333333
+  },
+  "symmetry": "Lambda fully symmetric => each slab symmetric i<->j (enforced by sym_d)",
+  "fd_derivation": "single-mode perturbation q=a e_p; K2[p]=dKtan/da|0=Gamma_ijp, K3[p]=d2Ktan/da2|0=Lambda_ijpp; Richardson-extrapolated central differences; slope-3 test confirms clean g ~ q^3",
+  "K3_scale": "v7.5 native ANSYS-cache scale, NO eps^2 normalisation",
+  "K2_status": "zeroed in exported model (symmetric family has no physical quadratic self-coupling)",
+  "runtime_verification": {
+    "synthetic_selftest_passed": true,
+    "g_at_zero": 0.0,
+    "oddness_rel": 0.0,
+    "worst_slab_asymmetry_rel": 0.0,
+    "worst_slab_asymmetry_dir": 0,
+    "single_mode_exactness_rel": 2.1134343187434542e-16,
+    "jacobian_fd_rel_error": 1.463724358795842e-09,
+    "rel_tol": 1e-09,
+    "all_passed": true
+  }
+}

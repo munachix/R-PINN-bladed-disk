@@ -1,0 +1,1 @@
+Per-stage HDF5 row indices for train/val/test/blind/failed, plus the distinct held-out test pattern_ids per stage.  Step 6 must intersect the converged Stage-4 rows with test_idx (or filter by test_pattern_ids) to obtain the same held-out test set used here.

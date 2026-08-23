@@ -1,0 +1,17 @@
+{
+  "n_sec": 50,
+  "n_blades": 36,
+  "eps": [
+    4.566767898320759e-06,
+    3.021379588326977e-05
+  ],
+  "blade_t_m": 0.026368541322157893,
+  "u_over_t": 0.001,
+  "use_richardson": true,
+  "nl_mode": "K3_only",
+  "K2_status": "zeroed",
+  "K3_status": "cubic hardening, v7.5 native ANSYS cache scale",
+  "all_hardening": true,
+  "backbone_method": "cluster-aware MAC (v7.5) + all_1B + band",
+  "version": "v7.8"
+}
