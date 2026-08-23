@@ -1,0 +1,24 @@
+{
+  "cross_validation": {
+    "df_lin": 3.0000000000000115,
+    "df_rpinn": 3.0000000000000115,
+    "passed": true
+  },
+  "results": {
+    "0.0006": {
+      "f_peak": 655.5242951920823,
+      "df_pct": 3.0000000000000115,
+      "edge_artifact": false
+    },
+    "0.0012": {
+      "f_peak": 655.5242951920823,
+      "df_pct": 3.0000000000000115,
+      "edge_artifact": false
+    },
+    "0.0019": {
+      "f_peak": 655.5242951920823,
+      "df_pct": 3.0000000000000115,
+      "edge_artifact": false
+    }
+  }
+}

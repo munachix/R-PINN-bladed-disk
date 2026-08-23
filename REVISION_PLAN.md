@@ -571,6 +571,85 @@ cross-mode coupling. Both are real, both are now disclosed, and both point the s
 (diagonal-only reduced-order approximations under-capture 1B-cluster veering), but they are separate
 tensors/matrices requiring separate fixes.
 
+---
+
+**SECOND-PATTERN CONFIRMATION (pattern 157, max |delta|=11.7% -- ~3x pattern 103's severity, and
+with substantial negative deltas too, min=-11.7%).** Repeated the full pipeline end to end: extracted
+genuine full-order mistuned `K_full`/`M_full` (verified baseline match = 0.000e+00 again), ran the
+same off-diagonal CMS projection, AND ran the full NLGEOM+modal FE validation at the same 3
+amplitudes (not just the CMS projection alone, so this is a real, independent second data point, not
+just a repeat of the same computation on different input).
+
+| Model | Δf/f (u/t=0.0006) | MAC vs. tuned mode-35 shape |
+|---|---|---|
+| **True full-order FE** | **-2.790%** | **0.805** |
+| Diagonal-only ROM (current, in production) | -2.382% | 1.000 |
+| **Off-diagonal-aware ROM (CMS-projected)** | **-2.803%** | **0.802** |
+
+Same pattern as pattern 103: the off-diagonal-aware version is within 0.46% (relative) of the true FE
+shift, versus the diagonal-only model's 14.6% gap, and its MAC (0.802) again matches FE's own MAC
+(0.805) almost exactly. Full 3-point FE result for pattern 157: -2.790%, -2.744%, -2.651% (MAC 0.805,
+0.802, 0.792 at u/t=0.0006/0.0012/0.0019) -- note the shift's magnitude *shrinks* with amplitude here
+(opposite direction from pattern 103, where it grew), consistent with a real, pattern-dependent
+nonlinear-mistuning interaction rather than a fixed universal correction. This is a second,
+independent confirmation of the veering mechanism and the CMS-projection fix, at a substantially more
+severe mistuning level, with the same magnitude of gap-closure.
+
+---
+
+**PROPER R-PINN-vs-FE FREQUENCY SWEEP (retracted attempt now redone and cross-validated).** Built a
+purpose-built dense sweep (241 points, +-6% around f_lin) using the ROM's own closed-form linear
+solver (`Step4.solve_linear_frf`) plus Step 5's exact feature-engineering formulas for
+`log_uot_norm`/`omega_tilde`, cross-validated at the linear limit against the already-trusted
+eigenvalue-based ROM number before trusting anything. Two real bugs found and fixed along the way,
+same discipline as everywhere else this session:
+1. First pass used too narrow a sweep window (+-2%) -- the peak landed at the window edge (an edge-
+   truncation artifact, the exact failure mode the retracted attempt already taught us to watch for).
+   Widened to +-6%.
+2. Second pass tracked the GLOBAL L2 amplitude across all 50 modes, not mode 35's own modal
+   component -- since EO-8 forcing excites the whole tight 1B cluster, this let the "peak" lock onto
+   a neighbouring mode's resonance instead of mode 35's, unlike the eigenvalue-based MAC-tracking
+   calc this is being validated against. Fixed to track `|Q[35]|` specifically (both on the linear-ROM
+   side and the R-PINN-predicted side, apples-to-apples).
+
+With both fixed, cross-validation passed: R-PINN's own implied linear-limit peak (3.000%) matches the
+trusted eigenvalue-based reference (2.978%) to within 0.7% relative. At all three target amplitudes
+(u/t=0.0006/0.0012/0.0019), R-PINN's predicted peak stayed at exactly 3.000% -- the frequency grid's
+~0.32 Hz resolution is coarser than whatever additional (amplitude-dependent, nonlinear) shift exists
+on top of the dominant linear-mistuning shift, consistent with Section 3.7's own finding that the
+corrected (weakened) mode-35 cubic coefficient barely enters the nonlinear regime at these amplitudes
+-- not further resolvable without a finer grid, which was not pursued given the marginal value.
+
+**R-PINN vs. true FE (pattern 103):** R-PINN's implied shift (3.000% at all 3 amplitudes) versus FE's
+actual (2.962%, 3.007%, 3.098%) -- gaps of 1.3%, 0.2%, 3.2% relative. This is a genuinely good result:
+R-PINN, despite being trained purely on the (diagonal-only-mistuning) ROM/AFT-HBM data, ends up close
+to the true FE value, because its residual-from-linear-ROM architecture means its baseline (the
+closed-form linear ROM response) already carries most of the correct physics -- consistent with the
+linear ROM's own u/t~0 prediction (2.978%) already sitting close to FE's own u/t=0.0006 value
+(2.962%). This closes the previously-open R-PINN-vs-FE comparison honestly, with the caveat that the
+amplitude-dependence itself (not just the dominant mistuning-linear shift) was not resolvable at this
+sweep's grid resolution.
+
+---
+
+**MODE-35 DIAGONAL OUTLIER: investigated further, ruled OUT the precision/SNR explanation --
+this is a genuine, amplitude-growing anomaly, not noise.** Reran the off-diagonal-pilot diagonal
+cross-check for mode 35 specifically at 8x the original probe amplitude (u/t=0.0024, vs v2's 0.0012)
+and a tighter force-residual tolerance (1e-9 vs v2's 1e-8) -- if the 53%-off discrepancy were a
+measurement-precision/SNR problem, more signal margin should shrink it. It did not: the ratio moved
+from 1.5293 (53% off) at v2's amplitude to 2.4924 (149% off) at 2x that amplitude -- getting WORSE,
+not better, as probe amplitude increases. This rules out precision/SNR as the explanation (a real SNR
+problem would improve with more signal, per the same A^3 scaling logic that fixed the original pilot's
+noise-floor issue) and points instead to a genuine physical effect that grows with amplitude faster
+than the assumed pure-cubic (A^3) scaling -- most plausibly a higher-order (quintic or beyond)
+restoring-force term becoming non-negligible for this specific mode at this amplitude, or amplitude-
+growing contamination from mode 35's neighbours in the tightly-packed 1B cluster (consistent with
+mode 35 showing the most severe cluster-veering behaviour of any probed mode throughout this session's
+other findings -- e.g. its MAC dropping faster than any other tracked mode under both nonlinearity and
+mistuning). Reported as a genuine, unresolved anomaly requiring a proper higher-order force-fit
+(not just a single-cubic-term fit) to characterize correctly -- real further work, not a bug to
+silently retry away. The two other probed modes (34, 32) remain validated to 1.6%/11.2%.
+
 **Seventh update — framing rewrite, and follow-up on the two open items from the last message.**
 
 - **Discussion framing (Fig. 24 paragraph) rewritten to the requested framing.** The paragraph

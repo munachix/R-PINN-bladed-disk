@@ -1,0 +1,11 @@
+[17:05:09] ======================================================================
+[17:05:09] OFF-DIAGONAL PILOT mode-35-outlier v3 (8x amplitude, tighter CNVTOL,F)
+[17:05:09] ======================================================================
+[17:05:09] Loaded Phi (25835, 3, 72), node_ids (25835,), freqs (72,), fixed_nodes (566,), tip_nodes (756,) (all 36 blades)
+[17:05:17] MAPDL 25.2 launched.
+[17:05:17] --- probe mode 35, u/t=0.0024, A(scale)=8.364173e-06 ---
+[17:07:17]   [m35_plus] static NLGEOM solve done in 103.6s
+[17:08:59]   [m35_minus] static NLGEOM solve done in 86.6s
+[17:08:59]   g_cubic(diagonal, i=35) = 5.170308e-01  (even-part check: 1.062e-05, should be ~0)
+[17:09:02] MAPDL closed.
+[17:09:02] OFF-DIAGONAL PILOT mode-35-outlier v3 DONE

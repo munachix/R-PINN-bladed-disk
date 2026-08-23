@@ -1,0 +1,26 @@
+[16:56:44] ======================================================================
+[16:56:44] POINT 1 -- FULL-ORDER MISTUNED BACKBONE VALIDATION
+[16:56:44] mode=35  pattern=157
+[16:56:44] ======================================================================
+[16:56:45] pattern 157 delta stats: min=-0.1167 max=0.0527 n_nonzero=36
+[16:57:00] MAPDL 25.2 launched.
+[16:57:00] --- MISTUNED mode 35, pattern 157, u/t=0.0006, f_lin=636.2729 Hz ---
+[16:57:23]   mistuning material setup done in 0.4s
+[16:57:23]   VERIFY: 9058 elements reassigned to mistuned materials across 36 perturbed blades (251.6 elem/blade avg)
+[16:58:55]   static NLGEOM solve done in 91.8s
+[16:59:15]   prestressed modal solve done in 20.5s
+[16:59:18]   RESULT: f_new=618.5206 Hz (MAC=0.8054), Delta f/f = -2.7901%
+[16:59:18] --- MISTUNED mode 35, pattern 157, u/t=0.0012, f_lin=636.2729 Hz ---
+[16:59:40]   mistuning material setup done in 0.3s
+[16:59:40]   VERIFY: 9058 elements reassigned to mistuned materials across 36 perturbed blades (251.6 elem/blade avg)
+[17:01:11]   static NLGEOM solve done in 90.2s
+[17:01:28]   prestressed modal solve done in 16.9s
+[17:01:29]   RESULT: f_new=618.8158 Hz (MAC=0.8018), Delta f/f = -2.7436%
+[17:01:29] --- MISTUNED mode 35, pattern 157, u/t=0.0019, f_lin=636.2729 Hz ---
+[17:01:47]   mistuning material setup done in 0.3s
+[17:01:47]   VERIFY: 9058 elements reassigned to mistuned materials across 36 perturbed blades (251.6 elem/blade avg)
+[17:03:23]   static NLGEOM solve done in 95.4s
+[17:03:38]   prestressed modal solve done in 14.9s
+[17:03:39]   RESULT: f_new=619.4070 Hz (MAC=0.7915), Delta f/f = -2.6507%
+[17:03:42] MAPDL closed.
+[17:03:42] POINT 1 MISTUNED BACKBONE DONE

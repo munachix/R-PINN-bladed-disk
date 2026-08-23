@@ -1,0 +1,82 @@
+Loading Step 1-3 data + mistuned matrices for pattern 103...
+
+============================================================================
+  LOADING STEP 1-3 DATA
+============================================================================
+
+── Step 1: K_full, M_full, DOF mapping, blade node maps ──
+  K_full: (75807, 75807), nnz=5,241,711
+  M_full: (75807, 75807), nnz=1,747,515
+  dof_mapping: (75807, 2)  (equation -> node, dof_index)
+  blade_nodes per blade:   min/mean/max = 329/329/329
+  bladetip per blade:      min/mean/max = 21/21/21
+  blade thickness (mean): 26.37 mm
+
+── Step 2: K_sec, M_sec, C_sec, T_full2sec, Phi_sec, freqs_sec ──
+  K_sec (50, 50), M_sec (50, 50), C_sec (50, 50)
+  T_f2s (75807, 50), Phi_sec (2318, 50)
+  freqs_sec: 633.74 … 2858.75 Hz
+  ζ = 0.002, β_mis = 1.0019e-06
+  blade-tip EQ-numbers per blade: 63 (uniform: True)
+
+── Step 3: K3_sec, K3_idx, backbone_validation.json ──
+  K3_sec: (50, 50, 50)
+  K3_idx (non-zero dirs): 50
+  Backbone: 36 modes recorded, u/t_max = 2.65%
+  master_dofs: 2268 (Step 1 reports 2268 for 36×63)
+  tip_scale[mode 35-ish]: min=0.8727, max=5.7740, mean=3.0304
+  T_col_L2 / tip_scale ratio: min=14.84, max=97.95  (expected ≫ 1)
+  ✓ data-consistency checks passed
+
+============================================================================
+  PER-BLADE GEOMETRIC MISTUNING SENSITIVITIES (ΔK_b, ΔM_b IN SECONDARY BASIS)
+============================================================================
+  sensitivity build: 0.04 s  (energy-fraction model, scales K=3·t³, M=1·t)
+  Σ_b diag(ΔK_b_sec) vs 3·diag(K_sec):  rel error = 2.266e-16
+  Σ_b diag(ΔM_b_sec) vs 1·diag(M_sec):  rel error = 2.275e-16
+  Energy-fraction stats:  a.max per mode ∈ [0.030, 0.844],  mean a (should ≈ 0.028) = 0.028
+  blade  0  a-max over modes = 0.252  ‖ΔK_b_sec‖=8.281e+07  ‖ΔM_b_sec‖=3.523e-01
+  blade 18  a-max over modes = 0.402  ‖ΔK_b_sec‖=9.029e+07  ‖ΔM_b_sec‖=4.598e-01
+  blade 35  a-max over modes = 0.655  ‖ΔK_b_sec‖=1.106e+08  ‖ΔM_b_sec‖=6.723e-01
+Loading R-PINN model C + Step5 dataset meta (for Q_p99 / omega_lin norm constants)...
+
+════════════════════════════════════════════════════════════════════════════
+  LOAD STEP 4 HDF5 + STEP 4.5 CALIBRATION
+════════════════════════════════════════════════════════════════════════════
+  HDF5 code_version: step4 v11.2 (step3-replay backbone, max_df mode selection)
+  Stages in HDF5: S1=1,662  S2=332,400  S3=1,704  S4=340,800
+  K3 tensor: (50, 50, 50)  idx_len=50  (from secondary_bundle.npz)
+  selected modes (physical):   [35, 34, 32]
+  selected EOs   (physical):   [8, 5, 9]  → compact map: [1, 0, 2]  (n_eos=3)
+  n_blades=36, n_sec=50, halfwidth_rel=8.0000e-03
+  Q_l2_p99 per mode = [1.9924804e-05 2.3356741e-05 2.0149982e-05]
+  F_l2_p99 per mode = [1.6939794 1.8832588 1.703133 ]
+  H_l2_p99 per mode = [3.9404444e-09 3.7607557e-09 3.9670249e-09]
+  blind spots: BS1_onset=[4.00e-04,8.00e-04]  BS2_deep=[1.40e-03,2.00e-03]
+
+── Stage 1: stage1_tuned_linear  (1,662 rows) ──
+    mode_idx mapping (phys→compact): [(32, 2), (34, 1), (35, 0)]
+    rows: total=1,662  conv=1,662  blind1=179  blind2=180  failed=0
+    split: train=965  val=162  test=176
+
+── Stage 2: stage2_mistuned_linear  (332,400 rows) ──
+    mode_idx mapping (phys→compact): [(32, 2), (34, 1), (35, 0)]
+    rows: total=332,400  conv=332,400  blind1=50,299  blind2=52,041  failed=0
+    split: train=163,580  val=33,240  test=33,240
+
+── Stage 3: stage3_tuned_nl  (1,704 rows) ──
+    mode_idx mapping (phys→compact): [(32, 2), (34, 1), (35, 0)]
+    rows: total=1,704  conv=1,494  blind1=74  blind2=480  failed=210
+    split: train=724  val=138  test=166
+
+── Stage 4: stage4_mistuned_nl  (340,800 rows) ──
+    mode_idx mapping (phys→compact): [(32, 2), (34, 1), (35, 0)]
+    rows: total=340,800  conv=299,423  blind1=27,940  blind2=112,580  failed=41,377
+    split: train=120,446  val=29,926  test=30,042
+Cross-validating at low amplitude (gate near 0)...
+  linear-ROM peak: f=647.8871 Hz df/f=1.8000%  (sweep edges: 598.25-674.62 Hz, edge artifact: False)
+  R-PINN peak (should closely match, gate~0): f=647.8871 Hz df/f=1.8000%
+  reference (eigenvalue-based, MAC-tracked, from earlier REVISION_PLAN entry): 2.978%
+  CROSS-VALIDATION FAILED
+Cross-validation failed -- NOT trusting the amplitude sweep, reporting nothing further.
+saved: C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\R-PINN_Revision\fe_validation\rpinn_dense_backbone_sweep_results.json
