@@ -1,15 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Regenerate Fig. 9 panel (a) with the corrected tensor's backbone data for
-modes 35/34/32, honestly marking the amplitude range where single-mode
-tracking is no longer reliable (MAC < 0.9) because only 3 of 50 modes'
-coefficients have been corrected -- the still-uncorrected neighbours in the
-same tightly-packed 1B cluster cause severe eigenvector veering once mode
-35/34/32's own hardening is no longer strong enough to escape the cluster
-quickly. Mode 0 (softest, untouched by the correction) is unchanged.
-
-Panel (b) is NOT regenerated: the slope-2 check is a scale-invariant test of
-the tensor's functional form (same reasoning as Step4's sanity_2_k3_slope),
-so it remains valid using the original data and does not need correction.
+"""Regenerate Fig. 8 panel (a): backbone curves for modes 35/34/32, marking
+the amplitude range where single-mode tracking degrades (MAC < 0.9) in the
+tightly-packed 1B cluster.
 """
 import json
 import matplotlib
@@ -17,11 +9,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.font_manager as fm
 
-plt.rcParams["mathtext.fontset"] = "cm"
+plt.rcParams["mathtext.fontset"] = "stix"
 plt.rcParams["font.family"] = "serif"
-plt.rcParams["font.serif"] = ["cmr10", "Times New Roman", "DejaVu Serif"]
+plt.rcParams["font.serif"] = ["Times New Roman"]
 plt.rcParams["axes.unicode_minus"] = False
-plt.rcParams["font.size"] = 15
+plt.rcParams["font.size"] = 20
 
 BB_PATH = r"C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\totality\Step 3\json\backbone_validation.json"
 MAC_CLEAN_THRESHOLD = 0.9
@@ -74,23 +66,24 @@ for mode, label, color, marker, ls in series:
                  linestyle=":", markersize=7, linewidth=1.6, alpha=0.45,
                  markerfacecolor="none")
 
-ax.set_title("(a) Backbone curves: 1B family modes (corrected tensor)", fontsize=17)
-ax.set_xlabel("Tip-thickness ratio $u/t$ (%)", fontsize=16)
-ax.set_ylabel(r"Frequency hardening $\Delta f/f_{\mathrm{lin}}$ (%)", fontsize=16)
+ax.set_title("(a) Backbone curves: 1B family modes", fontsize=22)
+ax.set_xlabel("Tip-thickness ratio $u/t$ (%)", fontsize=21)
+ax.set_ylabel(r"Frequency hardening $\Delta f/f_{\mathrm{lin}}$ (%)", fontsize=21)
 ax.grid(True, linestyle="--", alpha=0.5)
 ax.set_xlim(left=0)
 ax.set_ylim(bottom=0)
-leg = ax.legend(loc="upper left", fontsize=13, framealpha=0.9)
-ax.tick_params(labelsize=13)
-ax.text(0.40, 0.58,
-        "dotted/hollow: MAC$<$0.9 (cluster-veering with\n"
-        "still-uncorrected neighbour modes --\n"
+leg = ax.legend(loc="upper left", fontsize=17, framealpha=0.9)
+ax.tick_params(labelsize=17)
+ax.text(0.02, 0.60,
+        "dotted: MAC$<$0.9\n"
+        "(mode-tracking degrades in the\n"
+        "tightly-packed 1B cluster;\n"
         "not a reliable single-mode value)",
-        transform=ax.transAxes, ha="left", va="center", fontsize=10.5,
+        transform=ax.transAxes, ha="left", va="top", fontsize=13.5,
         style="italic", color="#444444",
         bbox=dict(boxstyle="round", facecolor="white", edgecolor="#cccccc", alpha=0.85))
 
 fig.tight_layout()
-out_path = r"C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\R-PINN_Revision\fe_validation\fig9a_corrected.png"
+out_path = r"C:\Users\Ronin\PycharmProjects\Bladed Disk\New folder\R-PINN_Revision\fe_validation\regen_figs\fig08a_backbone.png"
 fig.savefig(out_path, dpi=170)
 print(f"Saved {out_path}")

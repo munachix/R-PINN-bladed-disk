@@ -585,15 +585,23 @@ def panel_b(ax, coef):
     rank = np.argsort(np.argsort(f_k))
     ax.scatter(rank, chi / 1e16, s=34, color="#c2c2c2", edgecolors="#6f6f6f",
                linewidths=0.4, zorder=2, label="1B modes (by freq. rank)")
-    for m, nd in ND_VERIFIED.items():
+    ax.set_xlim(-1.5, rank.max() + 8.5)
+    ymax = max(chi.max() / 1e16, 1.0)
+    ax.set_ylim(top=ymax * 1.1)
+    # stack the three FE-verified labels vertically in the clear right margin,
+    # each with its own leader line, so close-together points don't collide
+    verified = sorted(ND_VERIFIED.items(), key=lambda kv: -chi[kv[0]])
+    label_x = rank.max() + 6.5
+    label_ys = np.linspace(ymax * 0.95, ymax * 0.25, len(verified))
+    for (m, nd), ly in zip(verified, label_ys):
         ax.scatter([rank[m]], [chi[m] / 1e16], s=120, marker="s",
                    color=C_ND, edgecolors="#1c1c1c", linewidths=0.6, zorder=4)
-        # labels to the LEFT of the star (these modes sit at the right edge)
-        ax.annotate(f"mode {m}, ND {nd}", (rank[m], chi[m] / 1e16),
-                    textcoords="offset points", xytext=(-10, 6), ha="right",
+        ax.annotate(f"mode {m}, ND {nd}", xy=(rank[m], chi[m] / 1e16),
+                    xytext=(label_x, ly), ha="left", va="center",
                     fontsize=9, color="#3f2470",
-                    bbox=dict(fc="white", ec="#d9cff0", alpha=0.9, pad=1.8))
-    ax.set_xlim(-1.5, rank.max() + 2.5)
+                    bbox=dict(fc="white", ec="#d9cff0", alpha=0.95, pad=1.8),
+                    arrowprops=dict(arrowstyle="-", color="#8f7ab5", lw=0.9,
+                                     shrinkA=2, shrinkB=4))
     ax.set_xlabel("mode index (rank by ascending $f_k$)")
     ax.set_ylabel(r"$\chi_k$  ($\times10^{16}$)")
     ax.set_title("(b)  Self-coupling pattern (square = FE-verified ND)")

@@ -1,0 +1,36 @@
+
+============================================================================
+  LOADING STEP 1-3 DATA
+============================================================================
+
+── Step 1: K_full, M_full, DOF mapping, blade node maps ──
+  K_full: (75807, 75807), nnz=5,241,711
+  M_full: (75807, 75807), nnz=1,747,515
+  dof_mapping: (75807, 2)  (equation -> node, dof_index)
+  blade_nodes per blade:   min/mean/max = 329/329/329
+  bladetip per blade:      min/mean/max = 21/21/21
+  blade thickness (mean): 26.37 mm
+
+── Step 2: K_sec, M_sec, C_sec, T_full2sec, Phi_sec, freqs_sec ──
+  K_sec (50, 50), M_sec (50, 50), C_sec (50, 50)
+  T_f2s (75807, 50), Phi_sec (2318, 50)
+  freqs_sec: 633.74 … 2858.75 Hz
+  ζ = 0.002, β_mis = 1.0019e-06
+  blade-tip EQ-numbers per blade: 63 (uniform: True)
+
+── Step 3: K3_sec, K3_idx, backbone_validation.json ──
+  K3_sec: (50, 50, 50)
+  K3_idx (non-zero dirs): 50
+  Backbone: 36 modes recorded, u/t_max = 2.65%
+  master_dofs: 2268 (Step 1 reports 2268 for 36×63)
+  tip_scale[mode 35-ish]: min=0.8727, max=5.7740, mean=3.0304
+  T_col_L2 / tip_scale ratio: min=14.84, max=97.95  (expected ≫ 1)
+  ✓ data-consistency checks passed
+L1-equiv (2e-4): peak amp=1.985244e-04 at f=636.571 Hz
+L4-equiv (8e-4): peak amp=7.923739e-04 at f=636.269 Hz
+  [aft_hbm v9.1] convergence ladder engaged (rescuing fold-region Newton stalls)
+L10 (2e-3, training max): peak amp=1.987664e-03 at f=636.571 Hz
+1e-2 (extrapolated): peak amp=9.454458e-03 at f=636.867 Hz
+2e-2 (extrapolated): peak amp=1.890892e-02 at f=636.867 Hz
+3e-2 (validity limit): peak amp=2.836337e-02 at f=636.867 Hz
+saved fig21_proper_data.json

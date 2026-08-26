@@ -425,7 +425,7 @@ ax.set_xticks(range(len(groups)))
 ax.set_xticklabels([g[0] for g in groups], fontsize=10)
 ax.tick_params(axis="y", labelsize=10)
 ax.set_ylabel("amplification factor  AF = peak-blade / tuned-reference", fontsize=10.5)
-ax.set_title("(b)  Mistuning + nonlinearity localization ladder", loc="left", fontsize=11.5)
+ax.set_title("Mistuning + nonlinearity localization ladder", loc="left", fontsize=11.5)
 lo = float(np.nanmin(af)) - 0.05
 hi = float(np.nanmax(af)) + 0.13
 ax.set_ylim(lo, hi)
@@ -482,13 +482,18 @@ else:
     lo = max(0.08, min(m.min() for m in all_m) * 0.7)
     hi = max(m.max() for m in all_m) * 1.5
     ax.set_ylim(lo, hi)
-    ax.set_xlabel(r"forcing amplitude  $u/t$  (log scale)")
-    ax.set_ylabel("Stage-4 (mistuned, nonlinear) test MAPE  (%, log scale)")
+    ax.set_xlabel(r"forcing amplitude  $u/t$  (log scale)", fontsize=17)
+    ax.set_ylabel("Stage-4 (mistuned, nonlinear)\ntest MAPE  (%, log scale)", fontsize=16)
     title_suffix = "" if not models_missing else f"  [partial: {len(models_present)}/5 models]"
-    ax.set_title(f"(a)  Accuracy vs excitation amplitude, all five architectures{title_suffix}", loc="left")
-    ax.legend(loc="center left", bbox_to_anchor=(1.01, 0.5),
-              framealpha=0.95, fontsize=8, title="architecture / band")
-    fig.tight_layout(); fig.savefig(OUT / "fig23_error_vs_amplitude.png"); plt.close(fig)
+    ax.set_title(f"Accuracy vs excitation amplitude, all five architectures{title_suffix}",
+                 loc="left", fontsize=18)
+    ax.tick_params(axis="both", labelsize=14)
+    leg = ax.legend(loc="upper left", bbox_to_anchor=(1.02, 1.0),
+                     framealpha=0.95, fontsize=13, title="architecture / band",
+                     title_fontsize=14, borderaxespad=0.4)
+    fig.savefig(OUT / "fig23_error_vs_amplitude.png",
+                bbox_extra_artists=(leg,), bbox_inches="tight", pad_inches=0.2)
+    plt.close(fig)
     metrics["fig23"] = summary
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -538,14 +543,14 @@ for j in range(len(cols)):
 cb = fig.colorbar(im, ax=ax, label=r"held-out $R^2$", fraction=0.035, pad=0.02)
 cb.set_label(r"held-out $R^2$", fontsize=10)
 cb.ax.tick_params(labelsize=9)
-ax.set_title("(b)  Where each model is strong — measured $R^2$ per evaluation cell",
+ax.set_title("Where each model is strong — measured $R^2$ per evaluation cell",
              loc="left", fontsize=10.5)
 ax.grid(False)
 tag_real(ax, "MEASURED (Step-5 A2+A5)")
 prov(ax,
      "Source: Step-5 A5_retention_full (per-stage, after Stage-4 training) + A2_per_regime_headline.\n"
-     "Black box = best model in that column; — = no held-out samples fall in that regime under the\n"
-     "corrected cubic coefficient (see Section 3.7). Every populated cell is a measured number.",
+     "Black box = best model in that column; — = no held-out samples fall in that regime for mode 35.\n"
+     "Every populated cell is a measured number.",
      loc="lower left", fs=6.6)
 fig.tight_layout(rect=[0, 0.06, 1, 1]); fig.savefig(OUT / "fig24_allrounder_heatmap.png"); plt.close(fig)
 # record best-per-column and C's rank per column
@@ -723,7 +728,7 @@ axR.annotate("C wins\n(all-rounder)", xy=(wb + w/2, vb[wb]), xytext=(wb + w/2, v
 axR.set_xticks(xs); axR.set_xticklabels(["A", "B", "C", "D", "E"], fontsize=10)
 axR.set_ylabel("weighted composite score")
 axR.set_ylim(0, 1.30)
-axR.set_title("(b)  Composite under two stated weightings", loc="left", fontsize=11)
+axR.set_title("Composite under two stated weightings", loc="left", fontsize=11)
 axR.legend(loc="upper left", fontsize=8.2, framealpha=0.95)
 wtxt = ("balanced weights:\n"
         "  accuracy 0.30  \u00b7  worst-regime 0.25\n"

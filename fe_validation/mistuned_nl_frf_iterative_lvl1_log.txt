@@ -1,0 +1,24 @@
+[16:40:26] mistuned f_lin=655.383 Hz zeta=0.00206
+[16:40:27] A_design(u/t=0.005)=2.4378e-05 F0=(3.852162757779571+1.756079868310786j)
+[16:40:41] MAPDL 25.2 launched
+[16:41:07] VERIFY: 9058 elements reassigned
+[16:42:40]   f=650.383 it=0 A_pre=1.2189e-05 -> |q_resp|=7.7463e-06 (target consistency: prestress*2=2.4378e-05)  (75s+17s)
+[16:44:36]   f=650.383 it=1 A_pre=8.0311e-06 -> |q_resp|=5.9301e-06 (target consistency: prestress*2=1.6062e-05)  (96s+19s)
+[16:44:36]   FINAL f=650.383  |q_resp|=5.9301e-06  u/t=0.12163%
+[16:46:14]   f=654.183 it=0 A_pre=2.9651e-06 -> |q_resp|=2.1375e-05 (target consistency: prestress*2=5.9301e-06)  (84s+14s)
+[16:48:57]   f=654.183 it=1 A_pre=6.8262e-06 -> |q_resp|=1.0632e-05 (target consistency: prestress*2=1.3652e-05)  (140s+23s)
+[16:48:57]   FINAL f=654.183  |q_resp|=1.0632e-05  u/t=0.21806%
+[16:51:18]   f=657.983 it=0 A_pre=5.3160e-06 -> |q_resp|=4.2322e-05 (target consistency: prestress*2=1.0632e-05)  (119s+21s)
+[16:53:40]   f=657.983 it=1 A_pre=1.3239e-05 -> |q_resp|=7.1599e-06 (target consistency: prestress*2=2.6477e-05)  (128s+13s)
+[16:53:40]   FINAL f=657.983  |q_resp|=7.1599e-06  u/t=0.14685%
+[16:56:14]   f=661.783 it=0 A_pre=3.5799e-06 -> |q_resp|=1.7567e-05 (target consistency: prestress*2=7.1599e-06)  (136s+17s)
+[16:58:17]   f=661.783 it=1 A_pre=6.1818e-06 -> |q_resp|=2.9577e-05 (target consistency: prestress*2=1.2364e-05)  (106s+16s)
+[16:58:17]   FINAL f=661.783  |q_resp|=2.9577e-05  u/t=0.60663%
+[17:00:06]   f=665.583 it=0 A_pre=1.4789e-05 -> |q_resp|=1.8923e-05 (target consistency: prestress*2=2.9577e-05)  (93s+16s)
+[17:02:02]   f=665.583 it=1 A_pre=1.2125e-05 -> |q_resp|=5.1047e-05 (target consistency: prestress*2=2.4250e-05)  (98s+17s)
+[17:02:02]   FINAL f=665.583  |q_resp|=5.1047e-05  u/t=1.04698%
+[17:03:48]   f=669.383 it=0 A_pre=2.5524e-05 -> |q_resp|=3.5777e-06 (target consistency: prestress*2=5.1047e-05)  (89s+15s)
+[17:05:30]   f=669.383 it=1 A_pre=1.3656e-05 -> |q_resp|=2.8720e-05 (target consistency: prestress*2=2.7312e-05)  (86s+15s)
+[17:05:30]   FINAL f=669.383  |q_resp|=2.8720e-05  u/t=0.58904%
+[17:05:32] MAPDL closed
+[17:05:32] ITERATIVE MISTUNED NL FRF DONE

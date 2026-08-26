@@ -22,7 +22,7 @@ os.makedirs(OUT_DIR, exist_ok=True)
 
 plt.rcParams.update({
     'figure.dpi': 110, 'savefig.dpi': 300, 'savefig.bbox': 'tight',
-    'font.family': 'serif', 'mathtext.fontset': 'stix', 'mathtext.default': 'regular',
+    'font.family': 'serif', 'font.serif': ['Times New Roman'], 'mathtext.fontset': 'stix', 'mathtext.default': 'regular',
     'font.size': 11, 'axes.titlesize': 11, 'axes.labelsize': 11,
     'xtick.labelsize': 10, 'ytick.labelsize': 10, 'legend.fontsize': 9,
     'legend.framealpha': 0.92, 'legend.edgecolor': '#cccccc',
@@ -204,14 +204,15 @@ def fig10():
     compression = (bw_lin - bw_top) / bw_lin * 100
 
     fig, ax = plt.subplots(figsize=(8.0, 4.8))
-    ax.plot(uot_sweep * 100, bandwidth, '-', color='#2b6cb0', lw=2.0)
-    ax.axhline(bw_lin, ls=':', color='#666', lw=1.0, label=f'linear bandwidth = {bw_lin:.3f} Hz')
-    ax.scatter([uot_sweep[-1] * 100], [bw_top], color='#c53030', zorder=5,
+    ax.plot(uot_sweep * 100, bandwidth, '-', color='#2b6cb0', lw=2.2)
+    ax.axhline(bw_lin, ls=':', color='#666', lw=1.2, label=f'linear bandwidth = {bw_lin:.3f} Hz')
+    ax.scatter([uot_sweep[-1] * 100], [bw_top], color='#c53030', zorder=5, s=60,
                label=f'top amplitude: {bw_top:.3f} Hz ({compression:.1f}% compression)')
-    ax.set_xlabel('tip-thickness ratio $u/t$ (%)')
-    ax.set_ylabel('1B cluster bandwidth (Hz)')
-    ax.set_title('Nonlinear compression of the 1B mode cluster', loc='left')
-    ax.legend()
+    ax.set_xlabel('tip-thickness ratio $u/t$ (%)', fontsize=19)
+    ax.set_ylabel('1B cluster bandwidth (Hz)', fontsize=19)
+    ax.set_title('Nonlinear compression of the 1B mode cluster', loc='left', fontsize=20)
+    ax.tick_params(labelsize=16)
+    ax.legend(fontsize=14)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT_DIR, 'fig10_cluster_bandwidth_compression.png'))
     plt.close(fig)
@@ -235,14 +236,15 @@ def fig11():
     x = np.arange(10)
     colors = ['#2b6cb0' if p >= 99 else '#dd6b20' if p >= 90 else '#c53030' for p in conv_pct]
     ax.bar(x, conv_pct, color=colors)
-    ax.axhline(99, ls='--', color='#333', lw=1.1, label='99% design target')
-    ax.set_xticks(x); ax.set_xticklabels(LABELS)
-    ax.set_ylabel('Stage-4 convergence rate (%)')
-    ax.set_ylim(0, 105)
-    ax.set_title('Stage-4 (mistuned, nonlinear) convergence rate by force level', loc='left')
-    ax.legend()
+    ax.axhline(99, ls='--', color='#333', lw=1.2, label='99% design target')
+    ax.set_xticks(x); ax.set_xticklabels(LABELS, fontsize=16)
+    ax.set_ylabel('Stage-4 convergence rate (%)', fontsize=19)
+    ax.set_ylim(0, 108)
+    ax.set_title('Stage-4 (mistuned, nonlinear) convergence rate by force level', loc='left', fontsize=18)
+    ax.tick_params(axis='y', labelsize=16)
+    ax.legend(fontsize=14, loc='lower left')
     for xi, p in zip(x, conv_pct):
-        ax.text(xi, p + 1.5, f'{p:.1f}%', ha='center', fontsize=9)
+        ax.text(xi, p + 1.8, f'{p:.1f}%', ha='center', fontsize=13)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT_DIR, 'fig11_stage4_convergence_by_level.png'))
     plt.close(fig)

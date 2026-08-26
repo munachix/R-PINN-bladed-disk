@@ -5,3 +5,4 @@ __pycache__/
 *.npz
 *.npy
 *.h5
+*.bak

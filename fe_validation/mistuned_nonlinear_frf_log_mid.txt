@@ -1,0 +1,20 @@
+[16:28:36] pattern 103: min=-0.0084 max=0.0398 n_nonzero=36
+[16:28:38] mistuned diag: K=1.7486e+07 M=1.0312e+00 C=1.7493e+01 f_lin=655.383 Hz zeta=0.00206
+[16:28:39] A_target=2.437823e-05 A_prestress=1.218912e-05 tip_scale=5.4082
+[16:28:39] F0=(3.852162757779571+1.756079868310786j)
+[16:28:39] frequency sweep span: 649.38 to 675.38 Hz
+[16:28:56] MAPDL 25.2 launched
+[16:29:23]   mistuning setup done in 0.4s
+[16:29:23]   VERIFY: 9058 elements reassigned to mistuned materials
+[16:30:23]   static NLGEOM prestress solve done in 59.3s
+[16:30:39]   f=649.383 Hz  |q_resp|=7.833419e-06  u/t=0.16066%  (15.5s)
+[16:30:56]   f=652.633 Hz  |q_resp|=1.035081e-05  u/t=0.21230%  (17.4s)
+[16:31:17]   f=655.883 Hz  |q_resp|=2.208300e-05  u/t=0.45292%  (19.9s)
+[16:31:35]   f=659.133 Hz  |q_resp|=5.149202e-05  u/t=1.05611%  (18.0s)
+[16:31:52]   f=662.383 Hz  |q_resp|=1.939385e-05  u/t=0.39777%  (16.7s)
+[16:32:08]   f=665.633 Hz  |q_resp|=1.074802e-05  u/t=0.22044%  (15.3s)
+[16:32:23]   f=668.883 Hz  |q_resp|=7.396090e-06  u/t=0.15169%  (14.2s)
+[16:32:38]   f=672.133 Hz  |q_resp|=5.631598e-06  u/t=0.11550%  (14.7s)
+[16:32:52]   f=675.383 Hz  |q_resp|=4.543900e-06  u/t=0.09320%  (13.6s)
+[16:32:54] MAPDL closed
+[16:32:54] MISTUNED NONLINEAR FRF DONE

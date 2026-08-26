@@ -67,3 +67,23 @@ Stage-4 test point) and what remains an open, disclosed limitation
 (off-diagonal cubic-tensor terms beyond 3 probe modes; a frequency-swept
 R-PINN-vs-FE backbone comparison), plus the provenance of every reported
 performance number.
+
+`fe_validation/expanded_fe_validation_grid.py` runs a broader, real
+ANSYS full-order check (8 mistuning patterns x 3 surrogate-target modes
+x 2 amplitude levels x 7 frequency points = 336 points, self-consistent
+prestress method). It confirms the manuscript's disclosed limitation —
+the diagonal-only mistuning-sensitivity model's frequency-shift gap is
+not isolated to mode 35/pattern 103, and is markedly worse for modes 34
+and 32 (`fe_validation/expanded_rom_vs_ansys.py` computes the
+comparison and summary statistics from the raw results).
+
+## Path handling note
+
+`step1.py`, `Step4.py`, `Step5.py`, and `Step6.py` read their data
+directory from `RPINN_ROM_DATA_DIR` (see Configuration above) and fall
+back to the development machine's path only if unset. The scripts in
+`fe_validation/` are exploratory/investigation scripts written during
+the revision and still hardcode the development machine's local paths
+(`C:\Users\...`) — they are kept for provenance rather than as a
+maintained, portable pipeline stage, and would need their path
+constants edited to run elsewhere.

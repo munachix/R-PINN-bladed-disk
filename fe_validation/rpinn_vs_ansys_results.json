@@ -1,0 +1,38 @@
+[
+  {
+    "mode_idx": 35,
+    "u_over_t": 0.001,
+    "f_lin_Hz": 636.4313540547643,
+    "amp_fe_ansys": 4.891370322762835e-06,
+    "amp_rpinn": 4.867378056357108e-06,
+    "amp_linear_rom": 4.875646741748404e-06,
+    "pct_error_rpinn_vs_fe": 0.49050194163536504
+  },
+  {
+    "mode_idx": 35,
+    "u_over_t": 0.002,
+    "f_lin_Hz": 636.4313540547643,
+    "amp_fe_ansys": 1.0055212326844178e-05,
+    "amp_rpinn": 9.723981756917387e-06,
+    "amp_linear_rom": 9.751293483496808e-06,
+    "pct_error_rpinn_vs_fe": 3.2941181067108056
+  },
+  {
+    "mode_idx": 34,
+    "u_over_t": 0.001,
+    "f_lin_Hz": 636.2560711519462,
+    "amp_fe_ansys": 5.797763563281286e-06,
+    "amp_rpinn": 5.786213676101483e-06,
+    "amp_linear_rom": 5.791999500794305e-06,
+    "pct_error_rpinn_vs_fe": 0.19921280082808973
+  },
+  {
+    "mode_idx": 32,
+    "u_over_t": 0.001,
+    "f_lin_Hz": 636.086031624472,
+    "amp_fe_ansys": 7.001235319318041e-06,
+    "amp_rpinn": 7.008241023471737e-06,
+    "amp_linear_rom": 7.015844063052609e-06,
+    "pct_error_rpinn_vs_fe": 0.10006382922689469
+  }
+]
